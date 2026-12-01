@@ -130,11 +130,31 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
           <div className="mt-8 border-t border-slate-200 pt-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Latest advisories and RBI releases</p>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight">Recent regulatory, market and cybersecurity updates</h3>
+                <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Latest advisories, RBI releases and case law</p>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight">Recent regulatory, market, cybersecurity and judicial updates</h3>
               </div>
-              <p className="max-w-md text-sm leading-6 text-slate-500">Each item is labelled so readers can distinguish binding RBI directions, statistical releases and time-sensitive risk guidance.</p>
+              <p className="max-w-md text-sm leading-6 text-slate-500">Each item is labelled so readers can distinguish binding directions, judicial decisions, statistical releases and time-sensitive risk guidance.</p>
             </div>
+            <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70">
+              <summary className="flex cursor-pointer list-none items-start gap-4 p-5 marker:content-none sm:items-center">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-900"><Scale className="size-5" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2"><span className="font-semibold text-slate-950">Secured creditors: Regulation 21A does not impose a 90-day enforcement deadline</span><span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-950">Latest case law</span></span>
+                  <span className="mt-1 block text-sm leading-6 text-slate-600">NCLT Mumbai · pronounced 16 November 2026 · reported 30 November 2026</span>
+                </span>
+                <ChevronDown className="mt-2 size-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180 sm:mt-0" />
+              </summary>
+              <div className="border-t border-slate-200 bg-white p-5">
+                <p className="text-sm font-semibold leading-6 text-slate-950">Ms. Palak Swapnil Desai v. ASREC (India) Limited &amp; Anr. — I.A. No. 1545 of 2025 in C.P. (IB) No. 543/MB/2022</p>
+                <p className="mt-3 text-sm leading-6 text-slate-700"><strong className="text-slate-950">What the Tribunal held:</strong> Section 52(4) of the IBC allows a secured creditor standing outside liquidation to enforce or realise its security under the applicable law. The IBC does not prescribe a fixed period for completing that enforcement. Regulation 21A’s timelines concern compliance with the payments specified in sub-regulation (2); they are not themselves a deadline to complete enforcement or sale.</p>
+                <p className="mt-3 text-sm leading-6 text-slate-700"><strong className="text-slate-950">Important limitation:</strong> this does not make Regulation 21A optional. The 45-day contribution obligation and the 90-day obligation to pay excess realised value remain relevant. Under Regulation 21A(3), non-compliance with those payment requirements can bring the secured asset into the liquidation estate.</p>
+                <p className="mt-3 text-sm leading-6 text-slate-600"><strong className="text-slate-900">Application and outcome:</strong> the liquidator, Ms. Palak Swapnil Desai, applied under Section 35 of the IBC for ASREC and IDBI Bank to return the non-relinquished secured assets. The NCLT dismissed the application. The order also discusses Sections 52 and 53 of the IBC, Regulation 21A(2)-(3), and the SARFAESI enforcement process.</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                  <a href="./cases/ms-palak-swapnil-desai-714999.pdf" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the full NCLT judgment</a>
+                  <a href="https://www.livelawbiz.com/nclt/secured-creditors-need-not-realise-security-within-90-days-to-avoid-reversion-of-assets-to-liquidation-estate-nclt-mumbai-560584" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the reported case update</a>
+                </div>
+              </div>
+            </details>
             <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70">
               <summary className="flex cursor-pointer list-none items-start gap-4 p-5 marker:content-none sm:items-center">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-900"><FileSearch className="size-5" /></span>
