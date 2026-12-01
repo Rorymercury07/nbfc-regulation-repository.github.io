@@ -2682,6 +2682,32 @@ export default function Home() {
               <div className="mt-6 divide-y divide-border rounded-2xl border border-border">
                 {[
                   {
+                    tag: "RBI DATA RELEASE",
+                    date: "30 NOV 2026",
+                    title: "NBFC credit growth accelerates to 15.6% in October 2026",
+                    summary: "RBI’s provisional sectoral data shows faster growth in retail, services and agriculture, while industry credit growth slowed.",
+                    applies: "RBI’s sample of Middle and Upper Layer NBFCs and HFCs, representing about 87% of total NBFC/HFC credit in the stated reference data",
+                    effective: "Data for October 2026; published 30 November 2026",
+                    changed: "Overall credit in the RBI sample grew 15.6% year on year, compared with 13.4% a year earlier. Retail credit grew 21.2%, services 19.8% and agriculture and allied activities 15.2%, while industry growth slowed to 7.5%. This is a statistical press release—not a new regulatory threshold, target or compliance obligation.",
+                    action: "Use the data as market and portfolio context. Compare the NBFC’s sector mix, growth, concentration and risk appetite with the broad trend, but do not treat the published growth rates as RBI limits or targets.",
+                    source: "RBI, “Sectoral Deployment of Credit by NBFC – October 2026”, Press Release 2026-2027/1595. The figures are provisional and based on a sample of ML/UL NBFCs and HFCs.",
+                    sourceUrl: "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?fn=2759&prid=64073",
+                    sourceLabel: "Read the RBI press release",
+                  },
+                  {
+                    tag: "NEW RBI DIRECTION",
+                    date: "30 NOV 2026",
+                    title: "Term money market opens to eligible NBFCs—but Base Layer is excluded",
+                    summary: "Eligible NBFCs and HFCs may now borrow and lend unsecured funds for more than 14 days and up to one year, subject to prudential limits and market reporting.",
+                    applies: "AIFIs and NBFCs, including HFCs, but excluding NBFCs in the Base Layer",
+                    effective: "30 November 2026; effective immediately",
+                    changed: "“Term money” means unsecured borrowing or lending for a period exceeding 14 days and up to one year. Paragraph 4(c) permits eligible NBFCs and HFCs—other than NBFC-BL—to participate as both borrowers and lenders. For borrowing, paragraph 5(b) caps aggregate outstanding term-money borrowing at 200% of Net Owned Fund as at the end of the previous financial year. Lending remains within Board-approved limits and the applicable exposure framework.",
+                    action: "Confirm that the NBFC is outside the Base Layer; obtain or document Board-approved borrowing and lending limits; align treasury documentation with FIMMDA practices; obtain NDS-CALL membership; and report off-platform transactions, cancellations and terminations within 15 minutes.",
+                    source: "Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026—RBI/FMRD/2026-27/480; paragraphs 3(a)(xvii), 4(c), 5(a)–(c), 6 and 8.",
+                    sourceUrl: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0",
+                    sourceLabel: "Read the RBI direction",
+                  },
+                  {
                     tag: "NEW IN LIBRARY",
                     date: "31 JUL 2026",
                     title: "Cyber rules now follow three different NBFC routes",
@@ -2760,7 +2786,11 @@ export default function Home() {
                         <p>
                           <span className="font-semibold">Status / date:</span> {item.effective}
                         </p>
-                        {item.id !== null && (
+                        {item.sourceUrl ? (
+                          <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                            {item.sourceLabel ?? "Read the RBI source"} <ArrowUpRight className="size-3.5" />
+                          </a>
+                        ) : (
                           <button
                             type="button"
                             onClick={() => {
