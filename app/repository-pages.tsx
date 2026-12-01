@@ -18,6 +18,20 @@ type Update = {
 const panel = "rounded-3xl border border-slate-200 bg-white shadow-sm";
 
 export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavigate, onOpenUpdate, advisory }: { updates: Update[]; query: string; onQueryChange: (value: string) => void; onSearch: () => void; onNavigate: (area: Area) => void; onOpenUpdate: (id: number) => void; advisory?: ReactNode }) {
+  const latestSourceUpdates = [
+    {
+      id: "term-money-2026",
+      title: "Call, Notice and Term Money Markets Directions, 2026",
+      category: "Markets",
+      layers: ["ML", "UL", "HFC"],
+      updated: "30 Nov 2026",
+      summary: "Creates the current framework for unsecured call, notice and term-money transactions. Eligible NBFCs and HFCs may participate in term money, but Base Layer NBFCs are excluded.",
+      highlights: ["Eligible NBFCs/HFCs outside BL may borrow and lend term money; aggregate borrowing is capped at 200% of the previous year-end Net Owned Fund"],
+      sourceUrl: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0",
+    },
+  ];
+  const displayedUpdates = [...latestSourceUpdates, ...updates].slice(0, 6);
+
   return (
     <section className="space-y-6">
       <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-[#07182b] text-white shadow-[0_28px_80px_-48px_rgba(2,12,27,.85)]">
@@ -75,12 +89,12 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Regulatory dashboard</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Latest source copies added to the repository</h2>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Latest NBFC source copies and amendments</h2>
           </div>
           <p className="max-w-lg text-sm leading-6 text-slate-500">Each entry identifies the authority, source date, broad applicability and practical change. Open the regulation for exact clauses and current legal text.</p>
         </div>
         <div className="mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200">
-          {updates.slice(0, 6).map((update) => (
+          {displayedUpdates.map((update) => (
             <article key={update.id} className="grid gap-4 p-5 lg:grid-cols-[150px_minmax(0,1fr)_220px] lg:p-6">
               <div>
                 <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-[11px] font-semibold uppercase text-cyan-900">{update.category}</span>
@@ -101,9 +115,13 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500">What changed?</p>
                 <p className="mt-2 text-sm leading-5 text-slate-700">{update.highlights[0]}. Check the complete direction for conditions and exceptions.</p>
-                <button type="button" onClick={() => onOpenUpdate(update.id)} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
-                  Open source note <ArrowRight className="size-4" />
-                </button>
+                {"sourceUrl" in update ? (
+                  <a href={update.sourceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Read the RBI Direction</a>
+                ) : (
+                  <button type="button" onClick={() => onOpenUpdate(update.id)} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+                    Open source note <ArrowRight className="size-4" />
+                  </button>
+                )}
               </div>
             </article>
           ))}
@@ -112,11 +130,26 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
           <div className="mt-8 border-t border-slate-200 pt-8">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Latest advisories</p>
-                <h3 className="mt-2 text-xl font-semibold tracking-tight">Cybersecurity and operational compliance notices</h3>
+                <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Latest advisories and RBI releases</p>
+                <h3 className="mt-2 text-xl font-semibold tracking-tight">Recent regulatory, market and cybersecurity updates</h3>
               </div>
-              <p className="max-w-md text-sm leading-6 text-slate-500">Advisories are separated from RBI directions so readers can distinguish legal rules from time-sensitive risk and control guidance.</p>
+              <p className="max-w-md text-sm leading-6 text-slate-500">Each item is labelled so readers can distinguish binding RBI directions, statistical releases and time-sensitive risk guidance.</p>
             </div>
+            <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70">
+              <summary className="flex cursor-pointer list-none items-start gap-4 p-5 marker:content-none sm:items-center">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-900"><FileSearch className="size-5" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2"><span className="font-semibold text-slate-950">Sectoral Deployment of Credit by NBFC – October 2026</span><span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-950">Latest RBI data release</span></span>
+                  <span className="mt-1 block text-sm leading-6 text-slate-600">Published 30 November 2026 · market information, not a new compliance rule</span>
+                </span>
+                <ChevronDown className="mt-2 size-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180 sm:mt-0" />
+              </summary>
+              <div className="border-t border-slate-200 bg-white p-5">
+                <p className="text-sm leading-6 text-slate-700">RBI’s provisional sample shows overall NBFC credit growth of 15.6% year on year. Retail grew 21.2%, services 19.8% and agriculture and allied activities 15.2%, while industry growth slowed to 7.5%.</p>
+                <p className="mt-3 text-sm leading-6 text-slate-600"><strong className="text-slate-900">Coverage:</strong> Middle and Upper Layer NBFCs and HFCs representing about 87% of total credit in the stated reference data. Use the figures as portfolio and market context—not as RBI limits or targets.</p>
+                <a href="https://www.rbi.org.in/scripts/FS_PressRelease.aspx?fn=2759&prid=64073" target="_blank" rel="noreferrer" className="mt-4 inline-flex text-sm font-semibold text-primary hover:underline">Read RBI Press Release 2026-2027/1595</a>
+              </div>
+            </details>
             <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70">
               <summary className="flex cursor-pointer list-none items-start gap-4 p-5 marker:content-none sm:items-center">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-900"><ShieldCheck className="size-5" /></span>
