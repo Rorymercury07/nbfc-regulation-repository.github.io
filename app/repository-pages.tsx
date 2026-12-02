@@ -257,7 +257,7 @@ export function ConnectedLawsGuide() {
     ["Cybersecurity", "IT Act, CERT-In directions and RBI technology rules"],
     ["Corporate governance", "Companies Act, MCA Rules and Secretarial Standards"],
     ["Financial crime", "PMLA, PML Rules and RBI KYC framework"],
-    ["Recovery and insolvency", "IBC, arbitration and SARFAESI where applicable"],
+    ["Recovery and insolvency", "RBI resolution, IBC/CIRP, liquidation, arbitration and SARFAESI where applicable"],
     ["Foreign investment", "FEMA, FDI policy and RBI requirements"],
     ["Credit information", "CICRA and RBI reporting rules"],
     ["Consumer protection", "Consumer Protection Act and RBI conduct directions"],
@@ -273,6 +273,45 @@ export function ConnectedLawsGuide() {
           </div>
         ))}
       </div>
+      <section id="recovery-insolvency" className="mt-7 scroll-mt-24 border-t border-slate-200 pt-7">
+        <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Recovery and insolvency source shelf</p>
+        <h3 className="mt-2 text-xl font-semibold tracking-tight">Start with the route, then open the governing source.</h3>
+        <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">A payment default does not automatically start CIRP. First identify the borrower, debt, security, creditor status and objective: RBI resolution, individual enforcement, corporate insolvency resolution or liquidation. Source status checked 02 December 2026.</p>
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          {[
+            {
+              title: "Insolvency and Bankruptcy Code, 2016",
+              status: "Parent Act; IBBI records the 2026 Amendment Act",
+              body: "Sections 7-10 govern initiation; section 14 the moratorium; sections 21, 30-31 the CoC and plan; section 33 liquidation.",
+              url: "https://ibbi.gov.in/legal-framework/act",
+            },
+            {
+              title: "IBBI CIRP Regulations, 2016",
+              status: "Official consolidated copy amended up to 30 Oct 2026",
+              body: "Public announcement, creditor claims, CoC procedure, information, valuation, resolution plans and process records.",
+              url: "https://ibbi.gov.in/uploads/legalframwork/e02981ba61996ccfde25af57218f5025.pdf",
+            },
+            {
+              title: "IBBI Liquidation Process Regulations, 2016",
+              status: "Official consolidated copy amended up to 22 Sep 2026",
+              body: "Liquidator's process, claims, secured-creditor choices, asset sales, distributions and dissolution. The uploaded 02 Jan 2026 copy is not the latest consolidation.",
+              url: "https://ibbi.gov.in/uploads/legalframwork/f0b29d02169e66fcc397525cf7241b94.pdf",
+            },
+            {
+              title: "IBBI PPIRP Regulations, 2021",
+              status: "Official consolidated listing amended up to 02 Jun 2026",
+              body: "A separate pre-packaged process for eligible corporate MSMEs with the required approvals; it is not ordinary CIRP.",
+              url: "https://ibbi.gov.in/uploads/legalframwork/03e8006cec891f97d8a97adda4ec54f9.pdf",
+            },
+          ].map((source) => (
+            <article key={source.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <a href={source.url} target="_blank" rel="noreferrer" className="text-sm font-semibold leading-6 text-primary hover:underline">{source.title}</a>
+              <p className="mt-1 text-xs font-semibold leading-5 text-slate-600">{source.status}</p>
+              <p className="mt-2 text-xs leading-5 text-slate-500">{source.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
       <p className="mt-4 text-xs leading-5 text-slate-500">Status labels distinguish current, amended, superseded and historical material. Educational explanations do not replace the binding source.</p>
     </section>
   );

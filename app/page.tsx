@@ -1244,6 +1244,9 @@ type LearningModule = {
   ids: number[];
   next: string;
   faqs?: { question: string; answer: string }[];
+  lessonSections?: { title: string; body: string; reference: string }[];
+  sources?: { title: string; date: string; note: string; url: string }[];
+  libraryTarget?: string;
 };
 
 const learningModules: LearningModule[] = [
@@ -1530,10 +1533,78 @@ const learningModules: LearningModule[] = [
     whatIf: "What if recovery is outsourced? The NBFC remains responsible for selection, training, monitoring, complaints and the agent’s conduct.",
     terms: ["Recovery agent", "Repossession", "Fair practices", "Grievance", "Legal recovery"],
     ids: [7, 11, 4],
-    next: "Who inside the NBFC makes sure these systems work?",
+    next: "When does recovery remain a lender action, and when can the IBC process begin?",
   },
   {
     number: 18,
+    title: "Borrower Default, Resolution and IBC",
+    question: "A company has stopped paying. Does that mean it immediately enters IBC?",
+    concepts: "Early stress, RBI resolution, enforcement, CIRP, moratorium, claims, resolution plans and liquidation",
+    answer:
+      "No. A missed payment first creates a default and an asset-quality issue; it does not automatically place the borrower in CIRP. The NBFC must recognise and report stress, assess a permitted resolution, and consider contractual or security-enforcement routes. IBC becomes a separate collective process only for an eligible corporate debtor when a proper application is admitted by the NCLT.",
+    flow: ["Recognise SMA/NPA and assess viability", "Choose resolution or lawful recovery", "Use CIRP only when the IBC conditions and strategy justify it"],
+    example: "An NBFC may restructure a viable company's facilities under the applicable RBI framework. If the company defaults and a collective insolvency process is appropriate, the NBFC as financial creditor may consider a section 7 application; CIRP starts only if the NCLT admits it.",
+    whatIf: "What if the borrower is an individual, partnership or non-corporate MSME? The corporate CIRP path explained here does not automatically apply. The debtor's legal form, the debt, the creditor's status and any separately notified insolvency framework must be checked first.",
+    terms: ["Default", "IBC", "CIRP", "Moratorium", "CoC", "Resolution professional", "Liquidation", "PPIRP"],
+    ids: [3, 4, 7],
+    next: "Who inside the NBFC makes sure these systems work?",
+    libraryTarget: "recovery-insolvency",
+    lessonSections: [
+      {
+        title: "1. Early stress and SMA/NPA recognition",
+        body: "Track the contractual due date and days past due, apply borrower-wise classification, reverse income and create provisions where required. SMA and NPA are prudential labels; neither one is an NCLT admission order.",
+        reference: "RBI NBFC IRACP Directions; repository modules on Asset Classification and Stressed Borrowers.",
+      },
+      {
+        title: "2. Resolution before insolvency",
+        body: "If the business is viable, the NBFC may examine restructuring, a resolution plan or compromise settlement under its Board-approved policies and the RBI framework applicable to its category, layer, exposure and lender group. The decision needs viability analysis, approvals, documentation, classification treatment and monitoring.",
+        reference: "RBI (NBFC - Resolution of Stressed Assets) Directions, 2025, as updated in the repository.",
+      },
+      {
+        title: "3. Recovery and security enforcement",
+        body: "Contractual demands, arbitration, civil remedies and enforcement under SARFAESI may be considered where the lender, debt and security satisfy the relevant law. Eligibility and procedural steps must be checked; every NBFC and every loan does not automatically qualify for every route.",
+        reference: "Loan documents, Arbitration and Conciliation Act, 1996 and SARFAESI Act, 2002, where applicable.",
+      },
+      {
+        title: "4. IBC and corporate CIRP",
+        body: "A financial creditor may apply under section 7, an operational creditor follows sections 8 and 9, and the corporate applicant may use section 10. Admission triggers the section 14 moratorium, an insolvency professional takes charge of the process, claims are collected, the committee of creditors evaluates resolution plans, and an approved plan binds stakeholders. If resolution fails or liquidation is otherwise ordered, the process moves to liquidation under section 33 and the Liquidation Process Regulations.",
+        reference: "IBC sections 7-10, 12-15, 21, 30-31, 33 and the IBBI CIRP Regulations, 2016.",
+      },
+      {
+        title: "5. Which route applies?",
+        body: "Use RBI resolution for a viable stressed exposure; use contractual or security enforcement for creditor-level recovery where legally available; consider CIRP for an eligible corporate debtor when a collective insolvency process is appropriate. PPIRP is a distinct debtor-initiated framework for eligible corporate MSMEs with the required creditor approval - it is not the ordinary route for every default.",
+        reference: "Confirm legal form, default, creditor status, security, statutory threshold and latest amendments before selecting the route.",
+      },
+    ],
+    sources: [
+      {
+        title: "Insolvency and Bankruptcy Code, 2016",
+        date: "Act page checked 02 Dec 2026; includes the 2026 Amendment Act",
+        note: "The parent statute: initiation, moratorium, CoC, plans and liquidation.",
+        url: "https://ibbi.gov.in/legal-framework/act",
+      },
+      {
+        title: "IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016",
+        date: "Official consolidated copy: amended up to 30 Oct 2026",
+        note: "Procedure for public announcement, claims, CoC, information, plans and process records.",
+        url: "https://ibbi.gov.in/uploads/legalframwork/e02981ba61996ccfde25af57218f5025.pdf",
+      },
+      {
+        title: "IBBI (Liquidation Process) Regulations, 2016",
+        date: "Official consolidated copy: amended up to 22 Sep 2026",
+        note: "Liquidator, claims, asset sales, secured-creditor treatment, distributions and closure.",
+        url: "https://ibbi.gov.in/uploads/legalframwork/f0b29d02169e66fcc397525cf7241b94.pdf",
+      },
+      {
+        title: "IBBI (Pre-packaged Insolvency Resolution Process) Regulations, 2021",
+        date: "Official consolidated listing: amended up to 02 Jun 2026",
+        note: "Separate pre-pack process for eligible corporate MSMEs; not ordinary CIRP.",
+        url: "https://ibbi.gov.in/uploads/legalframwork/03e8006cec891f97d8a97adda4ec54f9.pdf",
+      },
+    ],
+  },
+  {
+    number: 19,
     title: "Complaints & the Internal Ombudsman",
     question: "What happens inside an NBFC when a customer complaint is rejected?",
     concepts: "Grievance handling, partial resolution, Internal Ombudsman and RBI escalation",
@@ -1547,7 +1618,7 @@ const learningModules: LearningModule[] = [
     next: "Who makes sure the whole institution follows regulation before problems reach customers?",
   },
   {
-    number: 19,
+    number: 20,
     title: "Governance & Compliance Function",
     question: "Who owns the job of turning RBI rules into daily controls?",
     concepts: "Board oversight, CCO, compliance policy, monitoring and regulatory reporting",
@@ -1561,7 +1632,7 @@ const learningModules: LearningModule[] = [
     next: "How is management’s version of events independently tested?",
   },
   {
-    number: 20,
+    number: 21,
     title: "Internal Audit Function",
     question: "Who checks whether the controls work in practice—not only on paper?",
     concepts: "Risk-based internal audit, independence, audit universe and remediation",
@@ -1575,7 +1646,7 @@ const learningModules: LearningModule[] = [
     next: "Who gives an external opinion on the annual financial statements and regulatory matters?",
   },
   {
-    number: 21,
+    number: 22,
     title: "Statutory Audit & Auditor Reporting",
     question: "Why are there two different 2026 directions about the statutory auditor?",
     concepts: "Auditor appointment, independence, rotation, Board report and RBI exception reporting",
@@ -1589,7 +1660,7 @@ const learningModules: LearningModule[] = [
     next: "How does RBI receive consistent information between inspections?",
   },
   {
-    number: 22,
+    number: 23,
     title: "RBI Returns & Data Quality",
     question: "Does every NBFC file every RBI return?",
     concepts: "Return applicability, CIMS, maker-checker, reconciliation and filing evidence",
@@ -1603,7 +1674,7 @@ const learningModules: LearningModule[] = [
     next: "What else can RBI do when indicators show the institution is weakening?",
   },
   {
-    number: 23,
+    number: 24,
     title: "RBI Supervision & Corrective Action",
     question: "How does RBI move from filed data to supervisory action?",
     concepts: "Inspection, supervisory observations, CFSS, prompt corrective action and enforcement",
@@ -1617,7 +1688,7 @@ const learningModules: LearningModule[] = [
     next: "How does the institution prevent and report financial crime beyond ordinary KYC?",
   },
   {
-    number: 24,
+    number: 25,
     title: "Fraud Risk Management",
     question: "When does a suspicious event become a fraud case that must be classified and reported?",
     concepts: "Prevention, early warning signals, natural justice, classification and RBI reporting",
@@ -1631,7 +1702,7 @@ const learningModules: LearningModule[] = [
     next: "How are systems and digital channels protected from operational and cyber failure?",
   },
   {
-    number: 25,
+    number: 26,
     title: "Cybersecurity & Technology Resilience",
     question: "Does every NBFC follow the same cybersecurity checklist?",
     concepts: "Three technology-control routes, cyber incidents, resilience, continuity and outsourcing",
@@ -1645,7 +1716,7 @@ const learningModules: LearningModule[] = [
     next: "What extra controls apply when the NBFC itself offers digital payment services?",
   },
   {
-    number: 26,
+    number: 27,
     title: "Digital Payment Security",
     question: "Does using a mobile app automatically make the Payment Security Direction applicable?",
     concepts: "Credit-card issuer scope, application security, authentication, fraud monitoring and reconciliation",
@@ -1659,7 +1730,7 @@ const learningModules: LearningModule[] = [
     next: "Can you now connect registration, lending, customer protection and the new control framework?",
   },
   {
-    number: 27,
+    number: 28,
     title: "Life of an NBFC",
     question: "Can you run an NBFC for one complete year and show evidence at every step?",
     concepts: "End-to-end case study connecting business, controls, reporting and supervision",
@@ -1709,22 +1780,22 @@ const learningPhases = [
   },
   {
     label: "03 · Know & monitor",
-    range: "Modules 12–17",
-    body: "KYC, bureaus, asset quality, stress, digital lending and recovery.",
+    range: "Modules 12–18",
+    body: "KYC, bureaus, asset quality, stress, digital lending, recovery and insolvency.",
   },
   {
     label: "04 · Govern & assure",
-    range: "Modules 18–21",
+    range: "Modules 19–22",
     body: "Complaints, Compliance, internal audit and the external auditor.",
   },
   {
     label: "05 · Report & protect",
-    range: "Modules 22–26",
+    range: "Modules 23–27",
     body: "RBI returns, supervision, fraud, cyber resilience and payment security.",
   },
   {
     label: "06 · Connect it all",
-    range: "Module 27",
+    range: "Module 28",
     body: "Run an NBFC for a year and follow the evidence from rule to closure.",
   },
 ];
@@ -3914,6 +3985,51 @@ export default function Home() {
                             ))}
                           </div>
                           <a href="https://rbi.org.in/Commonman/English/Scripts/FAQs.aspx?Id=1167" target="_blank" rel="noreferrer" className="mt-5 inline-flex text-sm font-semibold text-primary hover:underline">Read the complete RBI FAQs</a>
+                        </section>
+                      )}
+                      {module.lessonSections && module.sources && (
+                        <section className="border-y border-border py-7">
+                          <div className="grid gap-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,.75fr)]">
+                            <div>
+                              <p className="eyebrow">Follow the borrower through distress</p>
+                              <h4 className="mt-2 text-2xl font-semibold tracking-tight">From missed payment to resolution, recovery or insolvency</h4>
+                              <div className="mt-6 divide-y divide-border border-y border-border">
+                                {module.lessonSections.map((section) => (
+                                  <article key={section.title} className="py-5">
+                                    <h5 className="font-semibold text-foreground">{section.title}</h5>
+                                    <p className="mt-2 text-sm leading-7 text-foreground/85">{section.body}</p>
+                                    <p className="mt-2 text-xs leading-5 text-muted-foreground"><span className="font-semibold text-foreground/75">Reference:</span> {section.reference}</p>
+                                  </article>
+                                ))}
+                              </div>
+                            </div>
+                            <aside className="self-start rounded-2xl border border-slate-200 bg-slate-50 p-5 lg:sticky lg:top-24">
+                              <p className="eyebrow">Official source shelf</p>
+                              <p className="mt-2 text-xs leading-5 text-slate-500">Source status checked 02 December 2026. Open the official IBBI record before relying on a provision.</p>
+                              <div className="mt-4 space-y-4">
+                                {module.sources.map((source) => (
+                                  <div key={source.title} className="border-t border-slate-200 pt-4 first:border-0 first:pt-0">
+                                    <a href={source.url} target="_blank" rel="noreferrer" className="text-sm font-semibold leading-6 text-primary hover:underline">{source.title}</a>
+                                    <p className="mt-1 text-xs font-medium leading-5 text-slate-600">{source.date}</p>
+                                    <p className="mt-1 text-xs leading-5 text-slate-500">{source.note}</p>
+                                  </div>
+                                ))}
+                              </div>
+                              {module.libraryTarget && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    selectPrimaryArea("regulations");
+                                    window.setTimeout(() => document.getElementById(module.libraryTarget ?? "")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+                                  }}
+                                  className="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90"
+                                >
+                                  <LibraryBig className="size-4" />
+                                  Open Recovery and insolvency library
+                                </button>
+                              )}
+                            </aside>
+                          </div>
                         </section>
                       )}
                       {module.number === 10 && (
