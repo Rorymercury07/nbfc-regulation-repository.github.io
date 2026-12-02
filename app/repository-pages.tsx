@@ -21,7 +21,7 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
   const latestSourceUpdates = [
     {
       id: "term-money-2026",
-      title: "Call, Notice and Term Money Markets Directions, 2026",
+      title: "Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026",
       category: "Markets",
       layers: ["ML", "UL", "HFC"],
       updated: "30 Nov 2026",
@@ -29,8 +29,26 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
       highlights: ["Eligible NBFCs/HFCs outside BL may borrow and lend term money; aggregate borrowing is capped at 200% of the previous year-end Net Owned Fund"],
       sourceUrl: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0",
     },
+    {
+      id: 30,
+      title: "Reserve Bank of India (Non-Banking Financial Companies - Compliance Function) Directions, 2026",
+      category: "Governance",
+      layers: ["ML", "UL"],
+      updated: "31 Jul 2026",
+      summary: "Establishes the Board-supervised compliance framework, including an independent Compliance function, Chief Compliance Officer, monitoring, testing and regulatory reporting.",
+      highlights: ["Applies to Middle and Upper Layer NBFCs; the compliance policy must be reviewed at least annually"],
+    },
+    {
+      id: 31,
+      title: "Reserve Bank of India (Non-Banking Financial Companies - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+      category: "Operations",
+      layers: ["BL", "ML", "UL"],
+      updated: "31 Jul 2026",
+      summary: "Sets a proportionate technology and cybersecurity framework, with different chapters for smaller Base Layer entities, larger Base Layer entities and Middle or Upper Layer entities.",
+      highlights: ["The applicable chapter depends on audited assets, SBR layer and whether the NBFC is a Core Investment Company"],
+    },
   ];
-  const displayedUpdates = [...latestSourceUpdates, ...updates].slice(0, 6);
+  const displayedUpdates = latestSourceUpdates;
 
   return (
     <section className="space-y-6">
@@ -89,9 +107,9 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Regulatory dashboard</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Latest NBFC source copies and amendments</h2>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Three latest regulation copies added</h2>
           </div>
-          <p className="max-w-lg text-sm leading-6 text-slate-500">Each entry identifies the authority, source date, broad applicability and practical change. Open the regulation for exact clauses and current legal text.</p>
+          <p className="max-w-lg text-sm leading-6 text-slate-500">This box is limited to the three latest regulation copies added to the repository. Press releases, advisories and case law appear separately below.</p>
         </div>
         <div className="mt-6 divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200">
           {displayedUpdates.map((update) => (
