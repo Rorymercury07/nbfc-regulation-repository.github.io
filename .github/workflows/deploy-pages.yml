@@ -37,14 +37,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build static website
-        run: pnpm build
+      - name: Build static GitHub Pages website
+        run: pnpm build:pages
         env:
           NEXT_PUBLIC_FORMSPREE_ENDPOINT: ${{ vars.FORMSPREE_ENDPOINT }}
-
-      - name: Place Vinext assets at the Pages artifact root
-        run: |
-          cp -R "dist/client/${{ github.event.repository.name }}/_next" "dist/client/_next"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -52,7 +48,7 @@ jobs:
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: dist-pages
 
   deploy:
     needs: build
