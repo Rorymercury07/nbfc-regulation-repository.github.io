@@ -1243,22 +1243,73 @@ type LearningModule = {
   terms: string[];
   ids: number[];
   next: string;
+  faqs?: { question: string; answer: string }[];
 };
 
 const learningModules: LearningModule[] = [
   {
     number: 1,
     title: "NBFC Fundamentals",
-    question: "A company lends money but is not a bank. What exactly is it?",
-    concepts: "What is an NBFC, purpose, NBFC vs bank and RBI’s role",
+    question: "What should I ask to understand whether a company is an NBFC?",
+    concepts: "RBI FAQs updated 11 November 2026: definition, 50-50 test, registration, NBFC vs bank, public funds and RBI’s role",
     answer:
-      "An NBFC is a company whose principal business is a regulated financial activity such as lending or investment. It can perform many activities people associate with banks, but it is not a bank: it cannot accept demand deposits or issue cheques drawn on itself, and it operates under a different RBI framework.",
-    flow: ["Company carries on financial activity", "Principal-business and exemption tests are applied", "RBI registration and the correct NBFC category are identified"],
-    example: "A company mainly earning from MSME loans is likely to fall within the NBFC perimeter. A manufacturer that occasionally gives one inter-corporate loan is not automatically an NBFC.",
-    whatIf: "What if financial activity is only a small side business? The company may fail the principal-business test, so the facts and financial statements must be checked before concluding.",
-    terms: ["NBFC", "Principal business", "CoR", "RBI"],
+      "Start with three questions: Is it a company? Is financial activity its principal business under the 50-50 test? Does it require an RBI Certificate of Registration, or does a specific exemption apply? An NBFC may lend and invest, but it is not a bank and cannot accept demand deposits or issue cheques drawn on itself.",
+    flow: ["Confirm that the entity is a company carrying on financial activity", "Apply both limbs of the 50-50 principal-business test", "Check RBI registration, exemption, category and SBR layer"],
+    example: "A company whose assets and income mainly come from MSME loans may satisfy the NBFC test. A manufacturer making one occasional inter-corporate loan is not automatically an NBFC because both 50% tests must be examined.",
+    whatIf: "What if the company has no public funds and no customer interface? If it satisfies the conditions and has assets below ₹1,000 crore, the Unregistered Type I exemption may be relevant. Accessing public funds or serving customers changes the answer.",
+    terms: ["NBFC", "50-50 test", "CoR", "NOF", "Public funds", "Type I NBFC"],
     ids: [1],
     next: "How did NBFCs become such an important part of India’s financial system?",
+    faqs: [
+      {
+        question: "1. What is an NBFC?",
+        answer: "It is a company whose principal business is a financial activity such as lending, investment, leasing or hire-purchase. A company mainly engaged in agriculture, industrial activity, ordinary goods or services, or immovable-property business is generally outside this definition.",
+      },
+      {
+        question: "2. What is the 50-50 principal-business test?",
+        answer: "Both conditions must be met: financial assets must be more than 50% of total assets after excluding intangible assets, and income from financial assets must be more than 50% of gross income. A small side activity is not enough.",
+      },
+      {
+        question: "3. How is an NBFC different from a bank?",
+        answer: "An NBFC can lend and invest, but it cannot accept demand deposits, does not become part of the payment and settlement system merely by being an NBFC, cannot issue cheques drawn on itself, and its deposits do not receive DICGC insurance.",
+      },
+      {
+        question: "4. Must every NBFC obtain RBI registration?",
+        answer: "Section 45-IA of the RBI Act generally requires an RBI Certificate of Registration and the prescribed Net Owned Fund. A specific statutory or regulatory exemption may apply, including for certain entities regulated under another framework or a qualifying Unregistered Type I NBFC.",
+      },
+      {
+        question: "5. What is the general minimum Net Owned Fund?",
+        answer: "A new ordinary NBFC applicant must generally have ₹10 crore from the outset. Existing covered NBFCs have until 31 March 2027 to reach ₹10 crore. Specialist categories can have different minimums.",
+      },
+      {
+        question: "6. How are NBFCs classified?",
+        answer: "They are classified by deposit status, by Scale Based Regulation layer—Base, Middle, Upper or Top—and by activity, such as ICC, MFI, Factor, IFC, CIC, P2P, Account Aggregator or HFC.",
+      },
+      {
+        question: "7. Are public funds and public deposits the same?",
+        answer: "No. Public funds is wider and may include public deposits, bank borrowing, inter-corporate deposits, commercial paper, debentures and funds received indirectly through group entities. A non-deposit-taking NBFC may still use public funds.",
+      },
+      {
+        question: "8. Can every registered NBFC accept public deposits?",
+        answer: "No. Only an NBFC specifically authorised as deposit-taking may accept public deposits, and it must comply with the applicable eligibility, ceiling, maturity, interest, rating, disclosure and liquid-asset requirements.",
+      },
+      {
+        question: "9. Does RBI prescribe one maximum lending rate for every NBFC?",
+        answer: "No universal ceiling applies to every NBFC loan. The NBFC must follow its Board-approved pricing approach and clearly disclose interest, APR where applicable, fees, penal charges and the method used to determine the rate.",
+      },
+      {
+        question: "10. What powers does RBI have over an NBFC?",
+        answer: "RBI can register, regulate, supervise, inspect and issue directions to an NBFC. It can impose regulatory or monetary action and may cancel the Certificate of Registration for serious non-compliance.",
+      },
+      {
+        question: "11. How can someone verify that a lender is really an NBFC?",
+        answer: "Match its exact legal name and CoR details against RBI's public list of registered NBFCs. A similar brand name, app name or agent statement is not enough.",
+      },
+      {
+        question: "12. What is a Type I or Unregistered Type I NBFC?",
+        answer: "It is a no-public-funds, no-customer-interface model. A qualifying entity below ₹1,000 crore may use the Unregistered Type I exemption; a Type I entity at ₹1,000 crore or more requires registration. It must obtain approval and the appropriate registration before accessing public funds or having customer interface.",
+      },
+    ],
   },
   {
     number: 2,
@@ -3846,6 +3897,25 @@ export default function Home() {
                         <p className="eyebrow">The simple answer</p>
                         <p className="mt-3 text-lg leading-8 text-foreground/90">{module.answer}</p>
                       </section>
+                      {module.faqs && (
+                        <section className="border-y border-border py-7">
+                          <p className="eyebrow">RBI fundamentals questionnaire</p>
+                          <h4 className="mt-2 text-2xl font-semibold tracking-tight">Ask a question, then open the plain-language answer</h4>
+                          <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">These questions follow RBI’s “All you wanted to know about NBFCs” FAQs, updated 11 November 2026. The answers are shortened for learning; use the RBI page for the complete text.</p>
+                          <div className="mt-6 divide-y divide-border border-y border-border">
+                            {module.faqs.map((item) => (
+                              <details key={item.question} className="group py-1">
+                                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-base font-semibold marker:content-none">
+                                  <span>{item.question}</span>
+                                  <ChevronDown className="mt-0.5 size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+                                </summary>
+                                <p className="pb-5 pr-8 text-sm leading-7 text-foreground/80">{item.answer}</p>
+                              </details>
+                            ))}
+                          </div>
+                          <a href="https://rbi.org.in/Commonman/English/Scripts/FAQs.aspx?Id=1167" target="_blank" rel="noreferrer" className="mt-5 inline-flex text-sm font-semibold text-primary hover:underline">Read the complete RBI FAQs</a>
+                        </section>
+                      )}
                       {module.number === 10 && (
                         <section className="border-y border-border py-7">
                           <p className="eyebrow">Clause-by-clause reading guide</p>
