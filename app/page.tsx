@@ -1704,15 +1704,15 @@ const learningModules: LearningModule[] = [
   {
     number: 26,
     title: "Cybersecurity & Technology Resilience",
-    question: "Does every NBFC follow the same cybersecurity checklist?",
-    concepts: "Three technology-control routes, cyber incidents, resilience, continuity and outsourcing",
+    question: "How should an NBFC control both technology risk and the models it relies on?",
+    concepts: "Scaled cyber controls, model inventory, independent validation, AI governance, resilience and human oversight",
     answer:
-      "No. The 2026 cyber Direction scales the framework. Smaller BL entities and CICs use one baseline route; other BL entities at or above the stated asset threshold use a fuller IT-governance route; ML and UL entities other than CICs use the most extensive chapter. The correct chapter must be identified before controls are tested.",
-    flow: ["Confirm layer, audited assets and CIC status", "Map systems, data, vendors and risks to the correct chapter", "Test prevention, monitoring, incident response, recovery and Board oversight"],
-    example: "A cloud outage at an ML lender is not only a vendor problem. The NBFC must evidence continuity, recovery testing, incident escalation, access controls and its ability to oversee or exit the service.",
-    whatIf: "What if the NBFC is a CIC in ML? The Direction’s CIC treatment matters; layer alone does not decide the chapter.",
-    terms: ["Cyber incident", "BCP", "DR", "CIC", "Technology risk", "Resilience"],
-    ids: [31, 11, 30],
+      "Technology controls depend on the NBFC’s layer, assets and CIC status, but the 2026 Model Risk Management guidance reaches every NBFC layer. If a tool estimates an outcome—such as credit risk, fraud or customer behaviour—the NBFC should inventory it, assign a risk tier, independently validate it and keep human oversight. The NBFC remains accountable even when a vendor supplies the model.",
+    flow: ["Map the technology route and inventory every model in use", "Tier each model and independently test whether it performs fairly and reliably", "Monitor change, drift, incidents and vendor risk, with human override and Board oversight"],
+    example: "An NBFC buying a vendor credit-scoring model cannot treat it as a black box. It should understand the purpose and limits, validate performance, check unfair bias, obtain audit and exit rights, monitor drift and retain a human route for exceptions.",
+    whatIf: "What if the tool uses only fixed if-then rules? Paragraph 7(3) excludes a fixed deterministic rule tool from the model definition, but a material tool still needs appropriate governance and controls.",
+    terms: ["Model", "Model inventory", "Validation", "Model drift", "Human oversight", "Generative AI"],
+    ids: [39, 31, 11, 30],
     next: "What extra controls apply when the NBFC itself offers digital payment services?",
   },
   {
@@ -2496,6 +2496,7 @@ export default function Home() {
       [/underwriting|credit appraisal|end use|related party lending/, [26]],
       [/ncd|factoring|virtual asset|electronic payment/, [27]],
       [/payment system|settlement/, [28]],
+      [/model risk|credit model|scoring model|machine learning|artificial intelligence|generative ai|agentic ai|hallucination|model drift|model validation/, [39, 31, 11]],
     ];
     const scored = regulations
       .map((reg) => {
@@ -3180,7 +3181,7 @@ export default function Home() {
 
         {primaryArea === "learn" && <LearnPageGuide onNavigate={selectPrimaryArea} />}
         {primaryArea === "regulations" && <LibraryPageGuide />}
-        {primaryArea === "compliance" && <CompliancePageGuide />}
+        {primaryArea === "compliance" && <CompliancePageGuide onNavigate={selectPrimaryArea} />}
 
         <section className={`grid items-start gap-4 ${primaryArea === "regulations" ? "xl:grid-cols-1" : primaryArea === "compliance" ? "xl:grid-cols-[minmax(0,1fr)_390px]" : "hidden"}`}>
           <div className="grid self-start gap-4">

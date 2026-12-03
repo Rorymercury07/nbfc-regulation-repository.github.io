@@ -20,6 +20,15 @@ const panel = "rounded-3xl border border-slate-200 bg-white shadow-sm";
 export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavigate, onOpenUpdate, advisory }: { updates: Update[]; query: string; onQueryChange: (value: string) => void; onSearch: () => void; onNavigate: (area: Area) => void; onOpenUpdate: (id: number) => void; advisory?: ReactNode }) {
   const latestSourceUpdates = [
     {
+      id: 39,
+      title: "Guidance on Regulatory Principles for Model Risk Management, 2026",
+      category: "Governance",
+      layers: ["BL", "ML", "UL", "TL"],
+      updated: "03 Dec 2026",
+      summary: "Sets proportionate principles for governing internal, third-party and AI models throughout their lifecycle, including inventory, risk tiering, independent validation, consumer protection and human oversight.",
+      highlights: ["Applies to every NBFC layer; paragraph 4 covers internal, third-party and hybrid models"],
+    },
+    {
       id: "term-money-2026",
       title: "Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026",
       category: "Markets",
@@ -37,15 +46,6 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
       updated: "31 Jul 2026",
       summary: "Establishes the Board-supervised compliance framework, including an independent Compliance function, Chief Compliance Officer, monitoring, testing and regulatory reporting.",
       highlights: ["Applies to Middle and Upper Layer NBFCs; the compliance policy must be reviewed at least annually"],
-    },
-    {
-      id: 31,
-      title: "Reserve Bank of India (Non-Banking Financial Companies - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
-      category: "Operations",
-      layers: ["BL", "ML", "UL"],
-      updated: "31 Jul 2026",
-      summary: "Sets a proportionate technology and cybersecurity framework, with different chapters for smaller Base Layer entities, larger Base Layer entities and Middle or Upper Layer entities.",
-      highlights: ["The applicable chapter depends on audited assets, SBR layer and whether the NBFC is a Core Investment Company"],
     },
   ];
   const displayedUpdates = latestSourceUpdates;
@@ -386,7 +386,7 @@ export function EstablishJourney({ onOpenRegulation }: { onOpenRegulation: (id: 
   );
 }
 
-export function CompliancePageGuide() {
+export function CompliancePageGuide({ onNavigate }: { onNavigate: (area: Area) => void }) {
   const lifecycle = [
     {
       number: "01",
@@ -545,6 +545,20 @@ export function CompliancePageGuide() {
             </ol>
           </section>
         </div>
+
+        <section className="mt-10 border-t border-slate-200 pt-8">
+          <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">New governance control</p>
+          <div className="mt-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5 sm:p-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-3xl">
+                <h2 className="text-xl font-semibold text-slate-950">Model risk management applies across all NBFC layers</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-700">If the NBFC uses credit scoring, pricing, fraud, collections, forecasting, third-party or AI models, the 3 December 2026 RBI guidance expects proportionate governance. The practical starting point is a Board-approved MRM Policy, a complete inventory, risk tiering, independent validation and clear human oversight.</p>
+                <p className="mt-2 text-xs leading-5 text-slate-600"><strong>Applicability:</strong> BL, ML, UL and TL; internal, vendor and hybrid models. Fixed deterministic rule tools fall outside the definition in paragraph 7(3), but material tools should still have appropriate controls.</p>
+              </div>
+              <button type="button" onClick={() => onNavigate("regulations")} className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-primary hover:underline">Open the source note <ArrowRight className="size-4" /></button>
+            </div>
+          </div>
+        </section>
 
         <section className="mt-10 border-t border-slate-200 pt-8">
           <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">How the hub should be used</p>
