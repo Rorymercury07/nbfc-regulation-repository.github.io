@@ -1707,10 +1707,10 @@ const learningModules: LearningModule[] = [
     question: "How should an NBFC control both technology risk and the models it relies on?",
     concepts: "Scaled cyber controls, model inventory, independent validation, AI governance, resilience and human oversight",
     answer:
-      "Technology controls depend on the NBFC’s layer, assets and CIC status, but the 2026 Model Risk Management guidance reaches every NBFC layer. If a tool estimates an outcome—such as credit risk, fraud or customer behaviour—the NBFC should inventory it, assign a risk tier, independently validate it and keep human oversight. The NBFC remains accountable even when a vendor supplies the model.",
+      "Technology controls depend on the NBFC’s layer, assets and CIC status. Separately, RBI’s June 2026 draft Model Risk Management Guidance proposes one proportionate framework for every NBFC layer. A model affecting credit, pricing, fraud or customer decisions would be inventoried, risk-tiered, independently validated and kept under human oversight. The NBFC would remain accountable even when a vendor supplies it.",
     flow: ["Map the technology route and inventory every model in use", "Tier each model and independently test whether it performs fairly and reliably", "Monitor change, drift, incidents and vendor risk, with human override and Board oversight"],
     example: "An NBFC buying a vendor credit-scoring model cannot treat it as a black box. It should understand the purpose and limits, validate performance, check unfair bias, obtain audit and exit rights, monitor drift and retain a human route for exceptions.",
-    whatIf: "What if the tool uses only fixed if-then rules? Paragraph 7(3) excludes a fixed deterministic rule tool from the model definition, but a material tool still needs appropriate governance and controls.",
+    whatIf: "What if the tool is a spreadsheet or a set of decision rules? Under the official draft’s broad paragraph 7(3), it may still be a model when its processing and outputs materially affect decisions, such as lending rates or credit terms.",
     terms: ["Model", "Model inventory", "Validation", "Model drift", "Human oversight", "Generative AI"],
     ids: [39, 31, 11, 30],
     next: "What extra controls apply when the NBFC itself offers digital payment services?",
@@ -4478,10 +4478,10 @@ export default function Home() {
                   ))}
                 </div>
                 <SheetTitle className="max-w-3xl text-2xl leading-tight sm:text-3xl">{selected.title}</SheetTitle>
-                <SheetDescription className="max-w-3xl text-sm leading-6">A practical explanation of who must follow this direction, what it requires and what evidence should be kept.</SheetDescription>
+                <SheetDescription className="max-w-3xl text-sm leading-6">{selected.id === 39 ? 'A plain-language summary of RBI’s consultation draft, its proposed scope and the controls an NBFC can prepare for.' : 'A practical explanation of who must follow this direction, what it requires and what evidence should be kept.'}</SheetDescription>
                 <div className="flex items-center gap-1.5 pt-1 text-xs text-muted-foreground">
                   <Clock3 className="size-3.5" />
-                  Source copy in this folder: {selected.updated}
+                  {selected.id === 39 ? 'Official RBI draft released: ' : 'Source copy in this folder: '}{selected.updated}
                 </div>
               </SheetHeader>
               <div className="space-y-10 p-6 sm:p-9">
@@ -4497,9 +4497,19 @@ export default function Home() {
                   </div>
                 </section>
 
-                <LayerPanel regulationId={selected.id} selectedLayer={layer} />
+                {selected.id === 39 ? (
+                  <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
+                    <p className="eyebrow text-blue-800">Applicability in one line</p>
+                    <p className="mt-2 text-base leading-7 text-blue-950"><strong>The draft covers NBFC-BL, ML, UL and TL under one common framework, applied proportionately to the NBFC’s scale and complexity and to the materiality and risk of each model.</strong></p>
+                    <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-blue-200 pt-4">
+                      <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-950">Draft for consultation</Badge>
+                      <span className="text-sm text-blue-900">Released 24 June 2026 · comments closed 24 July 2026</span>
+                      <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5089" target="_blank" rel="noreferrer" className="text-sm font-semibold text-blue-950 underline underline-offset-4">Read the official RBI draft</a>
+                    </div>
+                  </section>
+                ) : <LayerPanel regulationId={selected.id} selectedLayer={layer} />}
 
-                <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
+                {selected.id !== 39 && <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
                   <section>
                     <p className="eyebrow">Does this apply to us?</p>
                     <h3 className="mt-1 text-lg font-semibold">Who should use this direction</h3>
@@ -4522,11 +4532,11 @@ export default function Home() {
                       </li>
                     </ol>
                   </section>
-                </div>
+                </div>}
 
                 <section>
-                  <p className="eyebrow">What the NBFC must do</p>
-                  <h3 className="mt-1 text-lg font-semibold">Main obligations, translated into actions</h3>
+                  <p className="eyebrow">{selected.id === 39 ? 'The crux in ten easy points' : 'What the NBFC must do'}</p>
+                  <h3 className="mt-1 text-lg font-semibold">{selected.id === 39 ? 'What RBI’s draft proposes' : 'Main obligations, translated into actions'}</h3>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {selectedDetails.requirements.map((item, index) => (
                       <div key={item} className="flex gap-3 rounded-xl border border-border bg-card p-4 text-[15px] leading-6">
@@ -4538,8 +4548,8 @@ export default function Home() {
                 </section>
 
                 <section>
-                  <p className="eyebrow">Numbers and deadlines</p>
-                  <h3 className="mt-1 text-lg font-semibold">Thresholds, limits and timing to watch</h3>
+                  <p className="eyebrow">{selected.id === 39 ? 'Status and proposed timelines' : 'Numbers and deadlines'}</p>
+                  <h3 className="mt-1 text-lg font-semibold">{selected.id === 39 ? 'What is current—and what remains draft' : 'Thresholds, limits and timing to watch'}</h3>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {selected.highlights.map((highlight) => (
                       <div key={highlight} className="flex items-center gap-3 rounded-xl bg-secondary/70 px-4 py-3 text-sm font-semibold">

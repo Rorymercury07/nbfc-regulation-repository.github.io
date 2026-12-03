@@ -193,10 +193,10 @@ const guide: Record<number, LayerGuide> = {
     ML: { position: 'Auditor report if in scope', explanation: 'The same basic report applies; deposit-taking or non-deposit-taking additions depend on actual deposit status.', clause: 'Paragraphs 3, 5–8, 11' },
     UL: { position: 'Auditor report if in scope', explanation: 'The same basic report applies; UL status does not replace the deposit and exemption tests.', clause: 'Paragraphs 3, 5–8, 11' },
   } },
-  39: { source: 'Guidance on Regulatory Principles for Model Risk Management, 2026', scope: 'Paragraph 4 expressly covers NBFCs in the Base, Middle, Upper and Top Layers. Application is proportionate to the model risk tier and use case and to the entity’s nature, scale, complexity and materiality.', rules: {
-    BL: { position: 'Applies proportionately', explanation: 'A Base Layer NBFC is within paragraph 4. It should apply the model lifecycle, governance, inventory and validation principles in proportion to its models and operating profile.', clause: 'Paragraphs 4–5; paragraphs 8–32' },
-    ML: { position: 'Applies proportionately', explanation: 'A Middle Layer NBFC is within paragraph 4. Higher-risk, automated, customer-facing, third-party or AI models call for stronger governance and validation under the risk-tiering framework.', clause: 'Paragraphs 4–5, 14–19; paragraphs 28–59' },
-    UL: { position: 'Applies proportionately', explanation: 'An Upper Layer NBFC is within paragraph 4 and should calibrate controls to its scale, complexity and materiality, including Board oversight, independent validation and AI/third-party model controls.', clause: 'Paragraphs 4–5; paragraphs 8–59' },
+  39: { source: 'RBI Draft Guidance on Regulatory Principles for Model Risk Management, 2026', scope: 'The draft has one common applicability rule for NBFC-BL, ML, UL and TL. It proposes proportionate controls rather than different layer-specific rulebooks.', rules: {
+    BL: { position: 'Covered by the common draft framework', explanation: 'The same proposed framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 3–6' },
+    ML: { position: 'Covered by the common draft framework', explanation: 'The same proposed framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 3–6' },
+    UL: { position: 'Covered by the common draft framework', explanation: 'The same proposed framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 3–6' },
   } },
 };
 
