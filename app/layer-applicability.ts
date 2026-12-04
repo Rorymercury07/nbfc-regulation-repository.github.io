@@ -193,10 +193,10 @@ const guide: Record<number, LayerGuide> = {
     ML: { position: 'Auditor report if in scope', explanation: 'The same basic report applies; deposit-taking or non-deposit-taking additions depend on actual deposit status.', clause: 'Paragraphs 3, 5–8, 11' },
     UL: { position: 'Auditor report if in scope', explanation: 'The same basic report applies; UL status does not replace the deposit and exemption tests.', clause: 'Paragraphs 3, 5–8, 11' },
   } },
-  39: { source: 'RBI Draft Guidance on Regulatory Principles for Model Risk Management, 2026', scope: 'The draft has one common applicability rule for NBFC-BL, ML, UL and TL. It proposes proportionate controls rather than different layer-specific rulebooks.', rules: {
-    BL: { position: 'Covered by the common draft framework', explanation: 'The same proposed framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 3–6' },
-    ML: { position: 'Covered by the common draft framework', explanation: 'The same proposed framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 3–6' },
-    UL: { position: 'Covered by the common draft framework', explanation: 'The same proposed framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 3–6' },
+  39: { source: 'Guidance on Regulatory Principles for Model Risk Management, 2026', scope: 'One common applicability rule covers NBFC-BL, ML, UL and TL. Controls are proportionate to the NBFC and the risk, use and materiality of each model; there are no separate layer rulebooks.', rules: {
+    BL: { position: 'Covered by the common framework', explanation: 'The same framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 4–6' },
+    ML: { position: 'Covered by the common framework', explanation: 'The same framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 4–6' },
+    UL: { position: 'Covered by the common framework', explanation: 'The same framework applies proportionately according to the NBFC and model risk.', clause: 'Paragraphs 4–6' },
   } },
 };
 

@@ -21,13 +21,13 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
   const latestSourceUpdates = [
     {
       id: 39,
-      title: "Draft Guidance on Regulatory Principles for Model Risk Management, 2026",
-      category: "Draft guidance",
+      title: "Guidance on Regulatory Principles for Model Risk Management, 2026",
+      category: "Governance",
       layers: ["BL", "ML", "UL", "TL"],
-      updated: "24 Jun 2026",
-      summary: "RBI’s consultation draft proposes proportionate governance for internal, third-party and AI/ML models throughout their lifecycle. It has not been verified as final guidance.",
-      highlights: ["One proposed framework for BL, ML, UL and TL; comments closed 24 July 2026"],
-      sourceUrl: "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5089",
+      updated: "03 Dec 2026",
+      summary: "RBI’s released guidance creates proportionate governance for internal, third-party and AI models throughout their lifecycle.",
+      highlights: ["One common framework for BL, ML, UL and TL"],
+      sourceUrl: "./sources/rbi-model-risk-management-guidance-2026.pdf",
     },
     {
       id: "term-money-2026",
@@ -548,15 +548,15 @@ export function CompliancePageGuide({ onNavigate }: { onNavigate: (area: Area) =
         </div>
 
         <section className="mt-10 border-t border-slate-200 pt-8">
-          <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Draft governance proposal</p>
+          <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Model risk governance</p>
           <div className="mt-4 rounded-2xl border border-cyan-200 bg-cyan-50/60 p-5 sm:p-6">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-3xl">
-                <h2 className="text-xl font-semibold text-slate-950">RBI’s draft proposes one model-risk framework for every NBFC layer</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-700">The official 24 June 2026 consultation draft proposes Board oversight, a model inventory, risk tiering, independent validation and human control for internal, third-party and AI/ML models. It should be used as a preparation guide—not described as a final compliance mandate unless RBI publishes a final version.</p>
-                <p className="mt-2 text-xs leading-5 text-slate-600"><strong>Applicability proposed in paragraphs 3–6:</strong> BL, ML, UL and TL under one common, proportionate framework.</p>
+                <h2 className="text-xl font-semibold text-slate-950">RBI’s model-risk framework applies across every NBFC layer</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-700">The released 3 December 2026 guidance requires Board oversight, a model inventory, risk tiering, independent validation and human control for internal, third-party and AI models.</p>
+                <p className="mt-2 text-xs leading-5 text-slate-600"><strong>Applicability in paragraphs 4–6:</strong> BL, ML, UL and TL under one common, proportionate framework.</p>
               </div>
-              <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5089" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center text-sm font-semibold text-primary hover:underline">Read the official RBI draft</a>
+              <div className="flex shrink-0 flex-col items-start gap-2"><a href="./sources/rbi-model-risk-management-guidance-2026.pdf" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the full RBI guidance (PDF)</a><a href="https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">View the RBI press release</a></div>
             </div>
           </div>
         </section>

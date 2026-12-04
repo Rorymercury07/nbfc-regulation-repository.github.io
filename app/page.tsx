@@ -1707,10 +1707,10 @@ const learningModules: LearningModule[] = [
     question: "How should an NBFC control both technology risk and the models it relies on?",
     concepts: "Scaled cyber controls, model inventory, independent validation, AI governance, resilience and human oversight",
     answer:
-      "Technology controls depend on the NBFC’s layer, assets and CIC status. Separately, RBI’s June 2026 draft Model Risk Management Guidance proposes one proportionate framework for every NBFC layer. A model affecting credit, pricing, fraud or customer decisions would be inventoried, risk-tiered, independently validated and kept under human oversight. The NBFC would remain accountable even when a vendor supplies it.",
+      "Technology controls depend on the NBFC’s layer, assets and CIC status. RBI’s 3 December 2026 Model Risk Management Guidance uses one proportionate framework for every NBFC layer. A model affecting credit, pricing, fraud or customer decisions must be inventoried, risk-tiered, independently validated and kept under human oversight. The NBFC remains accountable even when a vendor supplies it.",
     flow: ["Map the technology route and inventory every model in use", "Tier each model and independently test whether it performs fairly and reliably", "Monitor change, drift, incidents and vendor risk, with human override and Board oversight"],
     example: "An NBFC buying a vendor credit-scoring model cannot treat it as a black box. It should understand the purpose and limits, validate performance, check unfair bias, obtain audit and exit rights, monitor drift and retain a human route for exceptions.",
-    whatIf: "What if the tool is a spreadsheet or a set of decision rules? Under the official draft’s broad paragraph 7(3), it may still be a model when its processing and outputs materially affect decisions, such as lending rates or credit terms.",
+    whatIf: "What if the tool follows a fixed formula or fixed decision rule? Paragraph 7(3) excludes a fixed deterministic rule-based tool from the definition of a model. The NBFC should still document why a tool falls outside the definition and apply suitable governance where it materially affects customers or risk.",
     terms: ["Model", "Model inventory", "Validation", "Model drift", "Human oversight", "Generative AI"],
     ids: [39, 31, 11, 30],
     next: "What extra controls apply when the NBFC itself offers digital payment services?",
@@ -4478,10 +4478,10 @@ export default function Home() {
                   ))}
                 </div>
                 <SheetTitle className="max-w-3xl text-2xl leading-tight sm:text-3xl">{selected.title}</SheetTitle>
-                <SheetDescription className="max-w-3xl text-sm leading-6">{selected.id === 39 ? 'A plain-language summary of RBI’s consultation draft, its proposed scope and the controls an NBFC can prepare for.' : 'A practical explanation of who must follow this direction, what it requires and what evidence should be kept.'}</SheetDescription>
+                <SheetDescription className="max-w-3xl text-sm leading-6">{selected.id === 39 ? 'A short, plain-language note on RBI’s released model-risk guidance, with links to the complete PDF and the RBI press release.' : 'A practical explanation of who must follow this direction, what it requires and what evidence should be kept.'}</SheetDescription>
                 <div className="flex items-center gap-1.5 pt-1 text-xs text-muted-foreground">
                   <Clock3 className="size-3.5" />
-                  {selected.id === 39 ? 'Official RBI draft released: ' : 'Source copy in this folder: '}{selected.updated}
+                  {selected.id === 39 ? 'RBI guidance issued: ' : 'Source copy in this folder: '}{selected.updated}
                 </div>
               </SheetHeader>
               <div className="space-y-10 p-6 sm:p-9">
@@ -4500,11 +4500,10 @@ export default function Home() {
                 {selected.id === 39 ? (
                   <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
                     <p className="eyebrow text-blue-800">Applicability in one line</p>
-                    <p className="mt-2 text-base leading-7 text-blue-950"><strong>The draft covers NBFC-BL, ML, UL and TL under one common framework, applied proportionately to the NBFC’s scale and complexity and to the materiality and risk of each model.</strong></p>
+                    <p className="mt-2 text-base leading-7 text-blue-950"><strong>NBFC-BL, ML, UL and TL are covered by one common framework, applied proportionately to the NBFC’s nature, scale and complexity and to the materiality, use and risk of each model.</strong></p>
                     <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-blue-200 pt-4">
-                      <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-950">Draft for consultation</Badge>
-                      <span className="text-sm text-blue-900">Released 24 June 2026 · comments closed 24 July 2026</span>
-                      <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5089" target="_blank" rel="noreferrer" className="text-sm font-semibold text-blue-950 underline underline-offset-4">Read the official RBI draft</a>
+                      <Badge variant="outline" className="border-emerald-300 bg-emerald-50 text-emerald-950">Issued guidance</Badge>
+                      <span className="text-sm text-blue-900">DoR.ORG.REC.271/26-01-001/2026-27 · 3 December 2026</span>
                     </div>
                   </section>
                 ) : <LayerPanel regulationId={selected.id} selectedLayer={layer} />}
@@ -4536,7 +4535,7 @@ export default function Home() {
 
                 <section>
                   <p className="eyebrow">{selected.id === 39 ? 'The crux in ten easy points' : 'What the NBFC must do'}</p>
-                  <h3 className="mt-1 text-lg font-semibold">{selected.id === 39 ? 'What RBI’s draft proposes' : 'Main obligations, translated into actions'}</h3>
+                  <h3 className="mt-1 text-lg font-semibold">{selected.id === 39 ? 'What the released guidance requires' : 'Main obligations, translated into actions'}</h3>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {selectedDetails.requirements.map((item, index) => (
                       <div key={item} className="flex gap-3 rounded-xl border border-border bg-card p-4 text-[15px] leading-6">
@@ -4547,9 +4546,21 @@ export default function Home() {
                   </div>
                 </section>
 
-                <section>
-                  <p className="eyebrow">{selected.id === 39 ? 'Status and proposed timelines' : 'Numbers and deadlines'}</p>
-                  <h3 className="mt-1 text-lg font-semibold">{selected.id === 39 ? 'What is current—and what remains draft' : 'Thresholds, limits and timing to watch'}</h3>
+                {selected.id === 39 && (
+                  <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+                    <p className="eyebrow">Read the primary sources</p>
+                    <h3 className="mt-1 text-lg font-semibold">Check the complete RBI material</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">This note is only a short explanation. Use the indexed PDF for the full clauses, definitions and governance requirements.</p>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <a href="./sources/rbi-model-risk-management-guidance-2026.pdf" target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">Read the full RBI guidance (PDF)</a>
+                      <a href="https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113" target="_blank" rel="noreferrer" className="inline-flex rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold hover:bg-secondary">View the RBI press release</a>
+                    </div>
+                  </section>
+                )}
+
+                {selected.id !== 39 && <section>
+                  <p className="eyebrow">Numbers and deadlines</p>
+                  <h3 className="mt-1 text-lg font-semibold">Thresholds, limits and timing to watch</h3>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {selected.highlights.map((highlight) => (
                       <div key={highlight} className="flex items-center gap-3 rounded-xl bg-secondary/70 px-4 py-3 text-sm font-semibold">
@@ -4564,9 +4575,9 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-                </section>
+                </section>}
 
-                <section>
+                {selected.id !== 39 && <section>
                   <p className="eyebrow">What good compliance looks like</p>
                   <h3 className="mt-1 text-lg font-semibold">Evidence and control checklist</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">Use these as review questions. A “yes” should be supported by a policy, system record, approval, reconciliation or other auditable evidence.</p>
@@ -4578,9 +4589,9 @@ export default function Home() {
                       </div>
                     ))}
                   </div>
-                </section>
+                </section>}
 
-                <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
+                {selected.id !== 39 && <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
                   <p className="eyebrow text-blue-800">How to reach a defensible answer</p>
                   <div className="mt-4 grid gap-4 sm:grid-cols-4">
                     {[
@@ -4599,9 +4610,9 @@ export default function Home() {
                   <p className="mt-5 border-t border-blue-200 pt-4 text-sm leading-6 text-blue-950">
                     <strong>Before filing or approval:</strong> verify the exact paragraph in the latest RBI direction and check later amendments, circulars and FAQs.
                   </p>
-                </section>
+                </section>}
 
-                <section>
+                {selected.id !== 39 && <section>
                   <div>
                     <p className="eyebrow">Continue the analysis</p>
                     <h3 className="mt-1 text-lg font-semibold">Related regulations</h3>
@@ -4618,7 +4629,7 @@ export default function Home() {
                       ) : null;
                     })}
                   </div>
-                </section>
+                </section>}
               </div>
             </>
           )}
