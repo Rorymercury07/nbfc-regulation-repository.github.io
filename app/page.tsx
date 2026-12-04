@@ -17,6 +17,7 @@ import { CsirtFinAdvisory } from "./csirt-fin-advisory";
 import { FeedbackSection, feedbackConfigured } from "./feedback-section";
 import { RegulatoryResearchAssistant } from "./regulatory-research-assistant";
 import { ProductsGuide } from "./products-guide";
+import { ModelRiskBrief } from "./model-risk-brief";
 import { CompliancePageGuide, ConnectedLawsGuide, EstablishJourney, LearnPageGuide, LibraryPageGuide, RepositoryHome, ResearchPageGuide } from "./repository-pages";
 
 type Regulation = {
@@ -4497,6 +4498,23 @@ export default function Home() {
                   </div>
                 </section>
 
+                {selected.id === 39 && (
+                  <section>
+                    <p className="eyebrow">Begin with the concept</p>
+                    <h3 className="mt-1 text-xl font-semibold">What is model risk?</h3>
+                    <p className="mt-3 text-[15px] leading-7 text-foreground/90">
+                      A <strong>model</strong> is a tool that uses assumptions and data to produce a score, estimate, prediction or decision. <strong>Model risk</strong> is the chance that its result harms the NBFC or a customer because the model was built incorrectly, uses poor or incomplete data, is used for the wrong purpose, is misunderstood, or becomes unsuitable over time.
+                    </p>
+                    <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                      <p className="text-sm font-semibold text-slate-950">A simple lending example</p>
+                      <p className="mt-2 text-sm leading-7 text-slate-700">
+                        A fixed rule such as “minimum monthly income: ₹25,000” is not a model because it only applies predetermined logic. A tool that studies borrower history and estimates a probability of default is a model because it infers an outcome from data. If its data, assumptions or use are wrong, it could reject a creditworthy borrower, approve a risky loan or set an unfair price.
+                      </p>
+                      <p className="mt-3 text-xs font-semibold text-slate-600">RBI reference: paragraphs 7(3) and 7(7)</p>
+                    </div>
+                  </section>
+                )}
+
                 {selected.id === 39 ? (
                   <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
                     <p className="eyebrow text-blue-800">Applicability in one line</p>
@@ -4545,6 +4563,8 @@ export default function Home() {
                     ))}
                   </div>
                 </section>
+
+                {selected.id === 39 && <ModelRiskBrief />}
 
                 {selected.id === 39 && (
                   <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
