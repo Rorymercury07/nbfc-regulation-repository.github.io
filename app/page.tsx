@@ -3969,6 +3969,19 @@ export default function Home() {
                       <section>
                         <p className="eyebrow">The simple answer</p>
                         <p className="mt-3 text-lg leading-8 text-foreground/90">{module.answer}</p>
+                        {(module.number === 17 || module.number === 18) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              selectPrimaryArea("regulations");
+                              window.setTimeout(() => document.getElementById("ni-act-cheque-dishonour")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+                            }}
+                            className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 text-sm font-semibold text-primary hover:bg-primary/10"
+                          >
+                            <Scale className="size-4" />
+                            Read the Section 138 cheque-dishonour guide
+                          </button>
+                        )}
                       </section>
                       {module.faqs && (
                         <section className="border-y border-border py-7">

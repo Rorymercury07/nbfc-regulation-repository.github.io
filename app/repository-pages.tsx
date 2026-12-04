@@ -318,6 +318,93 @@ export function ConnectedLawsGuide() {
           ))}
         </div>
       </section>
+      <section id="ni-act-cheque-dishonour" className="mt-8 scroll-mt-24 border-t border-slate-200 pt-8">
+        <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Recovery and Enforcement · Legal reference</p>
+        <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="max-w-4xl">
+            <h3 className="text-2xl font-semibold tracking-tight">Negotiable Instruments Act, 1881 — Cheque Dishonour and Section 138</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-600">For an NBFC, this law becomes relevant when a cheque given towards repayment is returned unpaid. Section 138 can provide a criminal-law remedy only where the cheque represents a legally enforceable debt or liability and every statutory condition is met. A missed EMI or returned cheque does not automatically create an offence.</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <a href="./sources/negotiable-instruments-act-1881.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">Repository Act copy</a>
+            <a href="https://www.indiacode.nic.in/bitstream/123456789/2189/1/a1881-26.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">Current official text</a>
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-5 text-blue-950">
+          <p className="font-semibold">Security cheque: the practical rule</p>
+          <p className="mt-2 text-sm leading-7">Calling a cheque a “security cheque” does not by itself keep it outside Section 138. The key question is whether an enforceable repayment amount had become due when the cheque was presented. A cheque should not be presented before the secured instalment or loan amount matures, and the account records must show the amount actually due.</p>
+        </div>
+
+        <div className="mt-7 overflow-x-auto rounded-2xl border border-slate-200">
+          <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+            <thead className="bg-slate-100 text-slate-950">
+              <tr><th className="border-b border-slate-200 p-4 font-semibold">Provision</th><th className="border-b border-slate-200 p-4 font-semibold">What it means for an NBFC</th></tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              <tr><td className="p-4 align-top font-semibold">Section 138</td><td className="p-4 leading-6 text-slate-600">Creates an offence in specified cheque-dishonour cases involving a legally enforceable debt or liability, provided presentation, notice and payment-opportunity conditions are satisfied. The stated punishment is imprisonment up to two years, fine up to twice the cheque amount, or both.</td></tr>
+              <tr><td className="p-4 align-top font-semibold">Section 139</td><td className="p-4 leading-6 text-slate-600">Presumes, unless rebutted, that the holder received the cheque towards a debt or liability. It helps the holder, but does not remove the need to prove the statutory process and preserve the underlying loan records.</td></tr>
+              <tr><td className="p-4 align-top font-semibold">Section 141</td><td className="p-4 leading-6 text-slate-600">Where the drawer is a company, liability may extend to the company and persons who were in charge of and responsible for its business when the offence occurred. Other officers may be liable where consent, connivance or neglect is proved. Every director is not automatically liable merely because of title.</td></tr>
+              <tr><td className="p-4 align-top font-semibold">Section 142</td><td className="p-4 leading-6 text-slate-600">Requires a written complaint by the payee or holder in due course, sets the filing period and identifies the competent court and territorial jurisdiction.</td></tr>
+              <tr><td className="p-4 align-top font-semibold">Sections 143A and 148</td><td className="p-4 leading-6 text-slate-600">Permit the trial court to order interim compensation in specified circumstances and the appellate court to order a deposit during an appeal. These are discretionary court powers subject to the statutory conditions, not automatic payments.</td></tr>
+              <tr><td className="p-4 align-top font-semibold">Section 147</td><td className="p-4 leading-6 text-slate-600">Makes offences under the Act compoundable, allowing a legally recorded settlement of the offence.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_.85fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Section 138 process</p>
+            <ol className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+              {[
+                ["1. Present the cheque", "Section 138 refers to six months or the cheque's validity period, whichever is earlier. RBI reduced cheque validity to three months from the instrument date, so the operational presentation window is three months."],
+                ["2. Send the demand notice", "Send a written demand notice within 30 days after the NBFC receives information from the bank that the cheque was returned unpaid."],
+                ["3. Allow 15 days for payment", "The drawer has 15 days from receipt of the notice to pay. The Section 138 cause of action arises only if payment is not made within that period."],
+                ["4. File within the complaint period", "Section 142 ordinarily allows one month from the date the cause of action arises. A court may consider delay where sufficient cause is shown."],
+              ].map(([title, body]) => (
+                <li key={title} className="grid gap-2 py-4 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-5">
+                  <p className="font-semibold text-slate-950">{title}</p>
+                  <p className="text-sm leading-6 text-slate-600">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Records to preserve</p>
+            <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-700">
+              <li>• Loan agreement, sanction terms and repayment schedule</li>
+              <li>• Account statement and calculation of the legally due amount</li>
+              <li>• Cheque image/details and authority under which it was collected</li>
+              <li>• Bank return memo and date the NBFC received it</li>
+              <li>• Demand notice, dispatch proof, delivery/service evidence and dates</li>
+              <li>• Board delegation or power of attorney for the authorised complainant</li>
+              <li>• Dated legal review and complaint-filing tracker</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div className="mt-7 grid gap-3 md:grid-cols-2">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+            <p className="font-semibold text-emerald-950">What Section 138 can do</p>
+            <p className="mt-2 text-sm leading-6 text-emerald-950/85">Provide a specific statutory remedy for a qualifying dishonoured cheque, alongside contractual, civil, arbitration or security-enforcement remedies that may otherwise be available.</p>
+          </div>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <p className="font-semibold text-amber-950">What it does not do</p>
+            <p className="mt-2 text-sm leading-6 text-amber-950/85">Turn every default, missed EMI or cheque return into a prosecution. The debt, cheque purpose, amount due, presentation, notice, service, limitation, jurisdiction and authorised complainant all need account-specific review.</p>
+          </div>
+        </div>
+
+        <div className="mt-7 rounded-2xl border border-slate-200 p-5">
+          <p className="font-semibold">Procedure note</p>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Some consolidated copies of the Act still reproduce references to the Code of Criminal Procedure, 1973. The Bharatiya Nagarik Suraksha Sanhita, 2023 came into force on 1 July 2024. Before issuing a notice or filing a complaint, counsel should verify the current procedural law, transition/savings rules and the latest binding judgments.</p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+            <a href="https://rbi.org.in/commonman/english/scripts/Notification.aspx?Id=961" target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">RBI: three-month cheque validity</a>
+            <a href="https://api.sci.gov.in/supremecourt/2022/12508/12508_2022_2_1501_38899_Judgement_11-Oct-2022.pdf" target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">Supreme Court: security cheque principle</a>
+            <a href="https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf" target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">BNSS, 2023</a>
+          </div>
+        </div>
+        <p className="mt-5 text-xs leading-5 text-slate-500">General regulatory information only. A Section 138 notice or complaint should be reviewed against the facts and current law by the NBFC's legal team or counsel.</p>
+      </section>
       <p className="mt-4 text-xs leading-5 text-slate-500">Status labels distinguish current, amended, superseded and historical material. Educational explanations do not replace the binding source.</p>
     </section>
   );
