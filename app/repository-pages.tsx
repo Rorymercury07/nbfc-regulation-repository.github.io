@@ -134,7 +134,12 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500">What changed?</p>
                 <p className="mt-2 text-sm leading-5 text-slate-700">{update.highlights[0]}. Check the complete direction for conditions and exceptions.</p>
-                {"sourceUrl" in update ? (
+                {update.id === 39 ? (
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                    <button type="button" onClick={() => onOpenUpdate(39)} className="inline-flex text-sm font-semibold text-primary hover:underline">Read in brief</button>
+                    <a href={update.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the regulation</a>
+                  </div>
+                ) : "sourceUrl" in update ? (
                   <a href={update.sourceUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex text-sm font-semibold text-primary hover:underline">Read the RBI Direction</a>
                 ) : (
                   <button type="button" onClick={() => onOpenUpdate(update.id)} className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
