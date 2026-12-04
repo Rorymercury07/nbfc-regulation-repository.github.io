@@ -18,7 +18,7 @@ import { FeedbackSection, feedbackConfigured } from "./feedback-section";
 import { RegulatoryResearchAssistant } from "./regulatory-research-assistant";
 import { ProductsGuide } from "./products-guide";
 import { ModelRiskBrief } from "./model-risk-brief";
-import { CompliancePageGuide, ConnectedLawsGuide, EstablishJourney, LearnPageGuide, LibraryPageGuide, RepositoryHome, ResearchPageGuide } from "./repository-pages";
+import { CompliancePageGuide, ConnectedLawsGuide, CoverageMapPage, EstablishJourney, LearnPageGuide, LibraryPageGuide, RepositoryHome, ResearchPageGuide } from "./repository-pages";
 
 type Regulation = {
   id: number;
@@ -2292,7 +2292,7 @@ export default function Home() {
     outsourcing: false,
   });
   const [issueIndex, setIssueIndex] = useState(0);
-  const [primaryArea, setPrimaryArea] = useState<"home" | "learn" | "regulations" | "establish" | "compliance" | "research" | "disclaimer" | null>(null);
+  const [primaryArea, setPrimaryArea] = useState<"home" | "learn" | "regulations" | "coverage" | "establish" | "compliance" | "research" | "disclaimer" | null>(null);
   const [workspaceTab, setWorkspaceTab] = useState("start");
   const [answeredQuestion, setAnsweredQuestion] = useState("");
   const [answerIds, setAnswerIds] = useState<number[]>([]);
@@ -2523,7 +2523,7 @@ export default function Home() {
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const selectPrimaryArea = (area: "home" | "learn" | "regulations" | "establish" | "compliance" | "research" | "disclaimer" | null) => {
+  const selectPrimaryArea = (area: "home" | "learn" | "regulations" | "coverage" | "establish" | "compliance" | "research" | "disclaimer" | null) => {
     setFoundationIndex(null);
     setSelectedThreshold(null);
     setSelected(null);
@@ -2638,6 +2638,20 @@ export default function Home() {
               if (full) setSelected(full);
             }}
             advisory={<CsirtFinAdvisory />}
+          />
+        )}
+
+        {primaryArea === "coverage" && (
+          <CoverageMapPage
+            onBack={() => selectPrimaryArea("regulations")}
+            onOpenRegulation={(id) => {
+              const regulation = regulations.find((item) => item.id === id);
+              if (regulation) setSelected(regulation);
+            }}
+            onOpenRecovery={() => {
+              selectPrimaryArea("regulations");
+              window.setTimeout(() => document.getElementById("recovery-insolvency")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+            }}
           />
         )}
 
@@ -3181,7 +3195,7 @@ export default function Home() {
         )}
 
         {primaryArea === "learn" && <LearnPageGuide onNavigate={selectPrimaryArea} />}
-        {primaryArea === "regulations" && <LibraryPageGuide />}
+        {primaryArea === "regulations" && <LibraryPageGuide onNavigate={selectPrimaryArea} />}
         {primaryArea === "compliance" && <CompliancePageGuide onNavigate={selectPrimaryArea} />}
 
         <section className={`grid items-start gap-4 ${primaryArea === "regulations" ? "xl:grid-cols-1" : primaryArea === "compliance" ? "xl:grid-cols-[minmax(0,1fr)_390px]" : "hidden"}`}>
@@ -3233,6 +3247,7 @@ export default function Home() {
                     ))}
                   </NativeSelect>
                 </div>
+                <button type="button" onClick={() => selectPrimaryArea("coverage")} className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-cyan-200/40 bg-white/5 px-4 text-sm font-semibold text-cyan-100 hover:bg-white/10 hover:text-white">Coverage Map: Acts &amp; Regulations</button>
                 {researchAnswer && <ResearchPanel question={answeredQuestion} answer={researchAnswer} relatedTitle={primaryAnswer?.title} onOpenRelated={primaryAnswer ? () => setSelected(primaryAnswer) : undefined} />}
               </div>
             </div>
@@ -4216,7 +4231,19 @@ export default function Home() {
             />
           </TabsContent>
         </Tabs>
-        {primaryArea === "regulations" && <ConnectedLawsGuide />}
+        {primaryArea === "regulations" && (
+          <ConnectedLawsGuide
+            onOpenRegulation={(id) => {
+              const regulation = regulations.find((item) => item.id === id);
+              if (regulation) setSelected(regulation);
+            }}
+            onOpenCoverage={() => selectPrimaryArea("coverage")}
+            onOpenGrievance={() => {
+              selectPrimaryArea("learn");
+              window.setTimeout(() => openLearningModule(18), 50);
+            }}
+          />
+        )}
       </div>
 
       {feedbackConfigured && <FeedbackSection />}

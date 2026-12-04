@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, ChevronDown, FileCheck2, FileSearch, GraduationCap, Landmark, LibraryBig, Scale, Search, ShieldCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
-type Area = "home" | "learn" | "regulations" | "establish" | "compliance" | "research";
+type Area = "home" | "learn" | "regulations" | "coverage" | "establish" | "compliance" | "research";
 type Update = {
   id: number;
   title: string;
@@ -109,6 +109,7 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Regulatory dashboard</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">Three latest regulation copies added</h2>
+            <button type="button" onClick={() => onNavigate("coverage")} className="mt-3 inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 text-sm font-semibold text-primary hover:bg-slate-50">View all Acts &amp; Regulations</button>
           </div>
           <p className="max-w-lg text-sm leading-6 text-slate-500">This box is limited to the three latest regulation copies added to the repository. Press releases, advisories and case law appear separately below.</p>
         </div>
@@ -247,17 +248,103 @@ export function LearnPageGuide({ onNavigate }: { onNavigate: (area: Area) => voi
   );
 }
 
-export function LibraryPageGuide() {
+export function LibraryPageGuide({ onNavigate }: { onNavigate: (area: Area) => void }) {
   return (
     <section className={`${panel} mb-6 p-5 sm:p-8`}>
       <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Regulatory Library</p>
       <h2 className="mt-2 text-2xl font-semibold tracking-tight">Read every rule in plain English.</h2>
       <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">Understand why the rule exists, who it affects, how it works and what the NBFC should do in practice.</p>
+      <button type="button" onClick={() => onNavigate("coverage")} className="mt-5 inline-flex min-h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">Coverage Map: Acts &amp; Regulations</button>
     </section>
   );
 }
 
-export function ConnectedLawsGuide() {
+type CoverageStatus = "Covered" | "Partially covered" | "Planned";
+type CoverageInstrument = {
+  topic: string;
+  name: string;
+  covers: string;
+  relevance: string;
+  location: string;
+  status: CoverageStatus;
+  source: string;
+  regulationId?: number;
+  recovery?: boolean;
+};
+
+export function CoverageMapPage({ onBack, onOpenRegulation, onOpenRecovery }: { onBack: () => void; onOpenRegulation: (id: number) => void; onOpenRecovery: () => void }) {
+  const instruments: CoverageInstrument[] = [
+    { topic: "Corporate governance", name: "Companies Act, 2013 and MCA Rules", covers: "Company formation, share capital, directors, Board process, accounts, audit and corporate filings.", relevance: "Forms the company-law layer beneath RBI governance requirements for every incorporated NBFC.", location: "Connected-law reference; detailed company-law coverage is being expanded.", status: "Partially covered", source: "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks.html" },
+    { topic: "Corporate governance", name: "Secretarial Standards", covers: "Standards for Board and general meetings issued by ICSI and recognised under company law.", relevance: "Supports defensible agendas, minutes, resolutions and governance evidence.", location: "Connected-law reference.", status: "Partially covered", source: "https://www.icsi.edu/member/secretarial-standards/" },
+    { topic: "Recovery and insolvency", name: "Negotiable Instruments Act, 1881", covers: "Cheque dishonour, statutory notice, complaint, presumptions and company-officer liability.", relevance: "May provide a Section 138 route when a repayment cheque representing an enforceable liability is dishonoured.", location: "Borrower Default, Recovery & Resolution hub — NI Act guide.", status: "Covered", source: "https://www.indiacode.nic.in/bitstream/123456789/2189/1/a1881-26.pdf", recovery: true },
+    { topic: "Recovery and insolvency", name: "Payment and Settlement Systems Act, 2007", covers: "Payment-system regulation and the Section 25 electronic-funds-transfer dishonour route.", relevance: "Relevant when a qualifying NACH, ECS or other electronic repayment instruction fails for the statutory reasons.", location: "Borrower Default, Recovery & Resolution hub — PSS Act guide.", status: "Covered", source: "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_33_00005_200751_1517807326929&filename=a2007-51.pdf&type=actfile", regulationId: 28, recovery: true },
+    { topic: "Recovery and insolvency", name: "Insolvency and Bankruptcy Code, 2016", covers: "Corporate insolvency initiation, moratorium, claims, CoC, resolution plans and liquidation.", relevance: "A collective process for eligible corporate debtors; a payment default alone does not commence CIRP.", location: "Borrower Default, Recovery & Resolution hub — IBC source shelf.", status: "Covered", source: "https://ibbi.gov.in/legal-framework/act", recovery: true },
+    { topic: "Recovery and insolvency", name: "IBBI CIRP and Liquidation Regulations", covers: "Claims, process conduct, information, plans, asset sales, secured-creditor treatment and distributions.", relevance: "Governs the procedure after the relevant insolvency or liquidation process begins.", location: "Borrower Default, Recovery & Resolution hub — IBC source shelf.", status: "Covered", source: "https://ibbi.gov.in/legal-framework", recovery: true },
+    { topic: "Recovery and insolvency", name: "SARFAESI Act, 2002 and applicable Rules", covers: "Enforcement of qualifying security interests without first obtaining an ordinary civil decree.", relevance: "Available only where the NBFC, debt, security and account meet the Act, notifications and Rules.", location: "Borrower Default, Recovery & Resolution hub — secured-enforcement route.", status: "Partially covered", source: "https://www.indiacode.nic.in/indiacode/handle/123456789/2006?view_type=browse", recovery: true },
+    { topic: "Recovery and insolvency", name: "Arbitration and Conciliation Act, 1996", covers: "Agreement-based dispute resolution, interim measures, awards and enforcement.", relevance: "May support contractual recovery where the finance documents contain a valid arbitration clause.", location: "Borrower Default, Recovery & Resolution hub — contractual route.", status: "Partially covered", source: "https://www.indiacode.nic.in/handle/123456789/1978?view_type=browse", recovery: true },
+    { topic: "Data privacy and technology", name: "Digital Personal Data Protection Act, 2023 and Rules", covers: "Digital personal-data processing, notices, lawful use, safeguards, rights and processor governance.", relevance: "Affects borrower, employee, partner and vendor data handled by an NBFC and its service providers.", location: "Connected-law reference; detailed rule mapping is being expanded.", status: "Partially covered", source: "https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf" },
+    { topic: "Data privacy and technology", name: "Information Technology Act, 2000 and CERT-In directions", covers: "Electronic records, cyber incidents, security duties, log retention and incident reporting.", relevance: "Works alongside RBI cyber and technology directions for NBFC systems and outsourced services.", location: "Technology and cybersecurity regulation details.", status: "Partially covered", source: "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf", regulationId: 31 },
+    { topic: "Data privacy and technology", name: "RBI technology, cybersecurity and digital-payment directions", covers: "IT governance, resilience, assurance, access, monitoring, incident response and payment controls.", relevance: "Applicability depends on the NBFC's layer, size, activity and whether it issues covered payment products.", location: "Regulatory Library — technology regulation details.", status: "Covered", source: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13592", regulationId: 31 },
+    { topic: "Financial crime", name: "Prevention of Money-laundering Act, 2002 and PML Rules", covers: "Money-laundering offences and the statutory customer-due-diligence and reporting framework.", relevance: "Underpins KYC, beneficial-ownership, record-keeping and FIU-IND reporting duties.", location: "Regulatory Library — KYC / AML.", status: "Covered", source: "https://fiuindia.gov.in/files/AML_Legislation/pmla_2002.html", regulationId: 9 },
+    { topic: "Financial crime", name: "RBI KYC Directions", covers: "Customer identification, risk categorisation, beneficial ownership, ongoing due diligence and reporting controls.", relevance: "Core onboarding and monitoring framework for regulated NBFC relationships.", location: "Regulatory Library — KYC / AML detail.", status: "Covered", source: "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566", regulationId: 9 },
+    { topic: "Foreign investment", name: "Foreign Exchange Management Act, 1999 and FDI policy", covers: "Cross-border capital, ownership, pricing, reporting and sectoral conditions.", relevance: "Relevant where the NBFC has or proposes foreign ownership, investment or cross-border transactions.", location: "Connected-law reference; detailed NBFC foreign-investment guide is planned.", status: "Planned", source: "https://dpiit.gov.in/foreign-direct-investment/foreign-direct-investment-policy" },
+    { topic: "Credit information", name: "Credit Information Companies (Regulation) Act, 2005", covers: "Credit-information companies, membership, information sharing, access, correction and confidentiality.", relevance: "Supports NBFC bureau reporting and borrower correction/complaint processes.", location: "Regulatory Library — Credit Information Reporting.", status: "Covered", source: "https://www.indiacode.nic.in/handle/123456789/2058?view_type=browse", regulationId: 12 },
+    { topic: "Consumer protection", name: "Consumer Protection Act, 2019", covers: "Consumer rights, unfair practices, product/service complaints and consumer commissions.", relevance: "May apply to borrower complaints alongside contractual and RBI conduct requirements.", location: "Connected-law reference; RBI conduct detail is separately covered.", status: "Partially covered", source: "https://www.indiacode.nic.in/bitstream/123456789/15256/1/a2019-35.pdf" },
+    { topic: "Consumer protection", name: "RBI Fair Practices, conduct and Internal Ombudsman directions", covers: "Disclosures, fair treatment, recovery conduct, complaints, internal review and escalation.", relevance: "Sets the customer-facing conduct framework; exact applicability varies by direction.", location: "Regulatory Library and Learn module: Complaints & the Internal Ombudsman.", status: "Covered", source: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13573", regulationId: 29 },
+    { topic: "NBFC framework", name: "Reserve Bank of India Act, 1934", covers: "RBI's statutory authority and the principal legal framework for NBFC registration and regulation.", relevance: "The parent statute for NBFC registration, supervision, directions and enforcement.", location: "Regulatory Library — Registration & Scale Based Regulation.", status: "Covered", source: "https://www.indiacode.nic.in/bitstream/123456789/2398/1/A1934-02.pdf", regulationId: 1 },
+    { topic: "NBFC framework", name: "Scale Based Regulation and consolidated NBFC Directions", covers: "Registration, category, layer, prudential, governance, conduct, reporting and activity-specific requirements.", relevance: "The central operating rule set for determining what applies to a particular NBFC.", location: "Regulatory Library — indexed direction-by-direction.", status: "Covered", source: "https://rbi.org.in/scripts/NotificationUser.aspx?Mode=0&Id=13539", regulationId: 1 },
+  ];
+  const topics = [...new Set(instruments.map((item) => item.topic))];
+  const statusClass: Record<CoverageStatus, string> = {
+    Covered: "bg-emerald-100 text-emerald-900",
+    "Partially covered": "bg-amber-100 text-amber-950",
+    Planned: "bg-slate-200 text-slate-700",
+  };
+  return (
+    <section className="space-y-6">
+      <header className="rounded-3xl border border-slate-200 bg-[#07182b] p-6 text-white shadow-sm sm:p-9">
+        <button type="button" onClick={onBack} className="text-sm font-semibold text-cyan-200 hover:text-white">Back to Regulatory Library</button>
+        <p className="mt-7 text-xs font-semibold uppercase tracking-[.16em] text-cyan-200">Coverage index</p>
+        <h1 className="mt-3 text-3xl font-semibold tracking-[-.035em] sm:text-4xl">Coverage Map: Acts &amp; Regulations</h1>
+        <p className="mt-4 max-w-4xl text-base leading-7 text-slate-300">Get a quick view of the laws and regulatory materials covered in this repository. Select a source or detail link to open its legal text, NBFC relevance, practical explanation and related materials.</p>
+        <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
+          <span className="rounded-full bg-white/10 px-3 py-1.5">39 indexed regulations and reference sources</span>
+          <span className="rounded-full bg-white/10 px-3 py-1.5">Latest source copy added: 03 Dec 2026</span>
+          <span className="rounded-full bg-white/10 px-3 py-1.5">Coverage map reviewed: 04 Dec 2026</span>
+        </div>
+      </header>
+      <div className="space-y-5">
+        {topics.map((topic) => (
+          <section key={topic} className={`${panel} overflow-hidden`}>
+            <div className="border-b border-slate-200 bg-slate-50 px-5 py-4 sm:px-7"><h2 className="text-lg font-semibold">{topic}</h2></div>
+            <div className="divide-y divide-slate-200">
+              {instruments.filter((item) => item.topic === topic).map((item) => (
+                <article key={item.name} className="grid gap-4 p-5 sm:p-7 lg:grid-cols-[minmax(220px,.8fr)_minmax(0,1.2fr)_220px]">
+                  <div>
+                    <h3 className="font-semibold leading-6">{item.name}</h3>
+                    <span className={`mt-3 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${statusClass[item.status]}`}>{item.status}</span>
+                  </div>
+                  <div className="space-y-3 text-sm leading-6 text-slate-600">
+                    <p><strong className="text-slate-950">What it covers:</strong> {item.covers}</p>
+                    <p><strong className="text-slate-950">NBFC relevance:</strong> {item.relevance}</p>
+                    <p><strong className="text-slate-950">Where to read:</strong> {item.location}</p>
+                  </div>
+                  <div className="flex flex-col items-start gap-2 lg:items-stretch">
+                    <a href={item.source} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">Official source</a>
+                    {item.recovery ? <button type="button" onClick={onOpenRecovery} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">Open recovery hub</button> : item.regulationId ? <button type="button" onClick={() => onOpenRegulation(item.regulationId!)} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">Open library detail</button> : null}
+                    <p className="mt-1 text-xs leading-5 text-slate-500">Status checked 04 Dec 2026</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGrievance }: { onOpenRegulation: (id: number) => void; onOpenCoverage: () => void; onOpenGrievance: () => void }) {
   const connected = [
     ["Data privacy", "DPDP Act and Rules"],
     ["Cybersecurity", "IT Act, CERT-In directions and RBI technology rules"],
@@ -268,9 +355,62 @@ export function ConnectedLawsGuide() {
     ["Credit information", "CICRA and RBI reporting rules"],
     ["Consumer protection", "Consumer Protection Act and RBI conduct directions"],
   ];
+  const recoveryRoutes = [
+    {
+      situation: "Loan instalments are unpaid; the account may become stressed or NPA",
+      laws: "RBI IRACP prudential norms and the RBI framework for resolution of stressed assets",
+      conditions: "Start with the contractual due date, days past due, borrower-wise classification and the directions applicable to the NBFC and exposure. A resolution must fit the applicable framework and Board-approved policy.",
+      process: "Track DPD and SMA indicators → classify and provide correctly → assess viability and a permitted resolution → monitor or move to lawful recovery.",
+      documents: "Loan ledger, DPD report, classification and provision workings, viability note, approvals, resolution agreement and monitoring evidence.",
+      regulationId: 3,
+    },
+    {
+      situation: "A cheque issued towards repayment is returned unpaid",
+      laws: "Negotiable Instruments Act, 1881 — Sections 138–142",
+      conditions: "The cheque must represent a legally enforceable debt or liability and the presentation, notice, payment-opportunity, limitation and jurisdiction conditions must be satisfied.",
+      process: "Present within validity → demand notice within 30 days of bank information → allow 15 days from receipt → assess complaint within the Section 142 period.",
+      documents: "Loan documents, statement of account, cheque, return memo, notice, service proof, authority and limitation tracker.",
+      target: "#ni-act-cheque-dishonour",
+    },
+    {
+      situation: "A NACH, ECS or other electronic repayment instruction is dishonoured",
+      laws: "Payment and Settlement Systems Act, 2007 — Section 25",
+      conditions: "The transfer must have been initiated for a legally enforceable debt, under the system provider's procedure, and returned for insufficiency or exceeding the arranged amount. The statutory notice conditions must be met.",
+      process: "Confirm the Section 25 return reason and system record → written demand within 30 days of bank information → allow 15 days from receipt → obtain legal review before a complaint.",
+      documents: "Mandate or instruction, system-provider records, bank return communication, underlying debt records, notice, service proof and authorisation.",
+      target: "#pss-act-electronic-dishonour",
+    },
+    {
+      situation: "The loan is secured and the lender is considering enforcement against security",
+      laws: "SARFAESI Act, 2002 and the Security Interest (Enforcement) Rules, where applicable",
+      conditions: "The NBFC must be a qualifying/notified secured creditor and the debt, security interest, account and asset must satisfy the Act, applicable notification, exclusions and Rules.",
+      process: "Verify eligibility and security perfection → classify as required → issue the statutory demand → consider objections → use only a legally available enforcement measure.",
+      documents: "Security and title documents, CERSAI record, classification evidence, demand and service proof, valuation, possession/sale records and approvals.",
+      source: "https://www.indiacode.nic.in/indiacode/handle/123456789/2006?view_type=browse",
+    },
+    {
+      situation: "A corporate borrower may be insolvent",
+      laws: "Insolvency and Bankruptcy Code, CIRP Regulations and Liquidation Regulations",
+      conditions: "Confirm the debtor's legal form, financial debt and default, creditor status, notified minimum default and whether a collective insolvency process is appropriate. CIRP begins only on NCLT admission.",
+      process: "Evaluate the section 7 case → file and seek admission → observe the moratorium → submit claims and participate through the CoC → resolution plan or liquidation.",
+      documents: "Finance and security documents, default and information-utility evidence, account statements, authorisation, claim forms, CoC records and plan/liquidation materials.",
+      target: "#ibc-source-shelf",
+    },
+    {
+      situation: "There is a contractual dispute or recovery claim",
+      laws: "Loan agreement, Arbitration and Conciliation Act, civil/commercial procedure and limitation law",
+      conditions: "Check the dispute clause, governing law, jurisdiction, limitation, notice requirements and whether another proceeding or moratorium restricts the proposed action.",
+      process: "Issue the contractual notice → preserve and quantify the claim → use negotiation, arbitration or court recovery as legally available → enforce the settlement, award or decree.",
+      documents: "Executed agreement, notices, statements, evidence of breach, arbitration/jurisdiction clause, authority, claim calculation and limitation record.",
+      source: "https://www.indiacode.nic.in/handle/123456789/1978?view_type=browse",
+    },
+  ];
   return (
     <section className={`${panel} mt-8 p-5 sm:p-8`}>
-      <p className="text-sm font-semibold">The library also connects RBI directions to other laws.</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div><p className="text-sm font-semibold">The library also connects RBI directions to other laws.</p><p className="mt-1 text-xs leading-5 text-slate-500">Open the coverage map to see what is fully explained, partly covered or planned.</p></div>
+        <button type="button" onClick={onOpenCoverage} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">Coverage Map: Acts &amp; Regulations</button>
+      </div>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {connected.map(([title, body]) => (
           <div key={title} className="rounded-xl bg-slate-50 p-4">
@@ -280,10 +420,42 @@ export function ConnectedLawsGuide() {
         ))}
       </div>
       <section id="recovery-insolvency" className="mt-7 scroll-mt-24 border-t border-slate-200 pt-7">
-        <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Recovery and insolvency source shelf</p>
-        <h3 className="mt-2 text-xl font-semibold tracking-tight">Start with the route, then open the governing source.</h3>
-        <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">A payment default does not automatically start CIRP. First identify the borrower, debt, security, creditor status and objective: RBI resolution, individual enforcement, corporate insolvency resolution or liquidation. Source status checked 02 December 2026.</p>
-        <div className="mt-5 grid gap-3 md:grid-cols-2">
+        <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Central recovery hub</p>
+        <h3 className="mt-2 text-2xl font-semibold tracking-tight">Borrower Default, Recovery &amp; Resolution</h3>
+        <p className="mt-3 max-w-5xl text-sm leading-7 text-slate-600">Start with the borrower and the default—not with a favourite remedy. The routes below have different eligibility rules, notices, forums and timelines. They may also be affected by a moratorium, court order, restructuring standstill or another legal restriction.</p>
+
+        <div className="mt-6 rounded-2xl border border-cyan-200 bg-cyan-50 p-5">
+          <p className="font-semibold text-cyan-950">Choose a recovery route</p>
+          <p className="mt-2 text-sm leading-6 text-cyan-950/85">Identify five things before acting: <strong>borrower type</strong> (individual, firm or company), <strong>payment method</strong> (cheque, NACH/ECS or transfer), <strong>security</strong> and its perfection, <strong>default stage</strong> (early stress, NPA, recall or enforcement), and <strong>other proceedings</strong>—especially any IBC moratorium or pending resolution process.</p>
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex sm:items-center sm:justify-between sm:gap-5">
+          <p className="text-sm leading-6 text-amber-950"><strong>Keep customer complaints separate.</strong> Recovery &amp; Resolution addresses unpaid debt and enforcement. Customer Grievance Redressal addresses complaints about service, charges, conduct or decisions.</p>
+          <button type="button" onClick={onOpenGrievance} className="mt-3 inline-flex min-h-9 shrink-0 items-center rounded-lg border border-amber-300 px-3 text-sm font-semibold text-amber-950 hover:bg-amber-100 sm:mt-0">Open grievance process</button>
+        </div>
+
+        <div className="mt-6 grid gap-3 lg:grid-cols-2">
+          {recoveryRoutes.map((route) => (
+            <details key={route.situation} className="group rounded-2xl border border-slate-200 bg-slate-50 p-5 open:bg-white">
+              <summary className="flex cursor-pointer list-none items-start gap-3 marker:content-none">
+                <span className="min-w-0 flex-1"><span className="block font-semibold leading-6 text-slate-950">{route.situation}</span><span className="mt-1 block text-xs leading-5 text-slate-500">{route.laws}</span></span>
+                <ChevronDown className="mt-1 size-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-sm leading-6 text-slate-600">
+                <p><strong className="text-slate-950">Conditions for use:</strong> {route.conditions}</p>
+                <p><strong className="text-slate-950">Process / timeline:</strong> {route.process}</p>
+                <p><strong className="text-slate-950">Related documents:</strong> {route.documents}</p>
+                {route.regulationId ? <button type="button" onClick={() => onOpenRegulation(route.regulationId!)} className="font-semibold text-primary hover:underline">Open the RBI regulation detail</button> : route.target ? <a href={route.target} className="font-semibold text-primary hover:underline">Open the detailed guide below</a> : route.source ? <a href={route.source} target="_blank" rel="noreferrer" className="font-semibold text-primary hover:underline">Open the governing Act</a> : null}
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <section id="ibc-source-shelf" className="mt-8 scroll-mt-24 border-t border-slate-200 pt-7">
+          <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">IBC source shelf</p>
+          <h4 className="mt-2 text-xl font-semibold tracking-tight">Corporate insolvency resolution and liquidation</h4>
+          <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">A payment default does not itself start CIRP. Confirm the corporate debtor, financial debt, default, threshold, forum and strategy, then use the latest official text. Source status checked 04 December 2026.</p>
+          <div className="mt-5 grid gap-3 md:grid-cols-2">
           {[
             {
               title: "Insolvency and Bankruptcy Code, 2016",
@@ -316,7 +488,8 @@ export function ConnectedLawsGuide() {
               <p className="mt-2 text-xs leading-5 text-slate-500">{source.body}</p>
             </article>
           ))}
-        </div>
+          </div>
+        </section>
       </section>
       <section id="ni-act-cheque-dishonour" className="mt-8 scroll-mt-24 border-t border-slate-200 pt-8">
         <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Recovery and Enforcement · Legal reference</p>
@@ -404,6 +577,59 @@ export function ConnectedLawsGuide() {
           </div>
         </div>
         <p className="mt-5 text-xs leading-5 text-slate-500">General regulatory information only. A Section 138 notice or complaint should be reviewed against the facts and current law by the NBFC's legal team or counsel.</p>
+      </section>
+      <section id="pss-act-electronic-dishonour" className="mt-8 scroll-mt-24 border-t border-slate-200 pt-8">
+        <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Recovery and Enforcement · Electronic repayment</p>
+        <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+          <div className="max-w-4xl">
+            <h3 className="text-2xl font-semibold tracking-tight">Payment and Settlement Systems Act, 2007 — Section 25</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-600">Section 25 deals with a qualifying electronic funds-transfer instruction that cannot be executed because the payer's account has insufficient funds or the instruction exceeds the amount arranged with the bank. For an NBFC, it may be relevant to a repayment instruction such as NACH or ECS, but only when the statutory conditions are satisfied.</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button type="button" onClick={() => onOpenRegulation(28)} className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">Open library detail</button>
+            <a href="https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_33_00005_200751_1517807326929&filename=a2007-51.pdf&type=actfile" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">Read the official Act</a>
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="rounded-2xl border border-slate-200 p-5"><p className="font-semibold">The debt</p><p className="mt-2 text-sm leading-6 text-slate-600">The transfer must have been initiated to discharge, wholly or partly, a legally enforceable debt or liability.</p></div>
+          <div className="rounded-2xl border border-slate-200 p-5"><p className="font-semibold">The instruction</p><p className="mt-2 text-sm leading-6 text-slate-600">It must have been initiated in accordance with the relevant procedural guidelines issued by the system provider.</p></div>
+          <div className="rounded-2xl border border-slate-200 p-5"><p className="font-semibold">The return reason</p><p className="mt-2 text-sm leading-6 text-slate-600">Section 25 focuses on insufficiency of funds or the instruction exceeding the amount arranged with the bank—not every failed debit or technical rejection.</p></div>
+        </div>
+
+        <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_.85fr]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Section 25 process — keep separate from cheque cases</p>
+            <ol className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+              {[
+                ["1. Verify the electronic return", "Confirm the mandate or transfer instruction, the system provider's procedure and the precise bank return reason. There is no cheque-presentation step to copy into this timeline."],
+                ["2. Confirm the enforceable liability", "Reconcile the instruction to the instalment or other amount legally due and preserve the underlying loan and account records."],
+                ["3. Send the written demand", "The beneficiary must issue written demand within 30 days after receiving information from the bank about the dishonour."],
+                ["4. Allow 15 days for payment", "The payer has 15 days from receipt of the notice to make payment. Failure after this period is part of the statutory trigger."],
+                ["5. Review the complaint route", "Before filing, review Section 25(5), Section 28 and the provisions of Chapter XVII of the NI Act that apply so far as the circumstances admit. Do not assume every cheque-specific rule applies identically."],
+              ].map(([title, body]) => (
+                <li key={title} className="grid gap-2 py-4 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-5"><p className="font-semibold text-slate-950">{title}</p><p className="text-sm leading-6 text-slate-600">{body}</p></li>
+              ))}
+            </ol>
+          </div>
+          <aside className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Evidence to preserve</p>
+            <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-700">
+              <li>• Executed loan and repayment documents</li>
+              <li>• NACH/ECS mandate or other electronic instruction</li>
+              <li>• System-provider submission and response records</li>
+              <li>• Bank communication and exact return reason</li>
+              <li>• Statement and calculation of the amount legally due</li>
+              <li>• Demand notice, dispatch and service evidence</li>
+              <li>• Authorisation and dated legal limitation review</li>
+            </ul>
+          </aside>
+        </div>
+        <div className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <p className="font-semibold text-amber-950">Do not merge the NI Act and PSS Act timelines</p>
+          <p className="mt-2 text-sm leading-6 text-amber-950/85">Both routes contain a 30-day demand-notice step and a 15-day payment opportunity, but they begin from different instruments and statutory conditions. A cheque case requires the NI Act analysis; an electronic-transfer case requires the Section 25 analysis, system records and the qualifying electronic return reason.</p>
+          <a href="https://www.rbi.org.in/scripts/FAQDisplay.aspx?Id=73" target="_blank" rel="noreferrer" className="mt-3 inline-flex text-sm font-semibold text-amber-950 underline underline-offset-2">Read RBI's PSS Act FAQs</a>
+        </div>
       </section>
       <p className="mt-4 text-xs leading-5 text-slate-500">Status labels distinguish current, amended, superseded and historical material. Educational explanations do not replace the binding source.</p>
     </section>
