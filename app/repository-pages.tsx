@@ -83,8 +83,8 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
             <div className="mt-4 space-y-3">
               {(
                 [
-                  ["learn", GraduationCap, "I am learning", "Start with the meaning, history, categories and business of NBFCs."],
-                  ["regulations", LibraryBig, "I am researching", "Search RBI directions and connected laws, with applicability and source context."],
+                  ["learn", GraduationCap, "Understand — How an NBFC Works", "Follow business situations, borrower stories and practical examples from set-up to resolution."],
+                  ["regulations", LibraryBig, "Library — Find and Apply the Rule", "Start with a legal question, test applicability and reach the governing paragraph and source."],
                   ["compliance", ShieldCheck, "I manage compliance", "Map officers, filings, policies, controls and evidence to the entity profile."],
                 ] as const
               ).map(([area, Icon, title, body]) => (
@@ -225,9 +225,9 @@ export function LearnPageGuide({ onNavigate }: { onNavigate: (area: Area) => voi
     <section className={`${panel} mb-7 overflow-hidden`}>
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[.85fr_1.15fr]">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Understand NBFCs</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-.035em]">Learn the sector before memorising the rules.</h1>
-          <p className="mt-4 text-base leading-7 text-slate-600">This learning path moves from plain-language foundations to the way an NBFC raises money, lends, manages risk and serves a borrower.</p>
+          <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Understand — How an NBFC Works</p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-.035em]">Learn the business through situations and borrower stories.</h1>
+          <p className="mt-4 text-base leading-7 text-slate-600">Follow a fictional NBFC and borrower from setting up the lender through lending, repayment, default, complaints and resolution. This path explains what happens and why; detailed legal analysis stays in the Library.</p>
           <button type="button" onClick={() => onNavigate("regulations")} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
             Already know the basics? Open the legal library <ArrowRight className="size-4" />
           </button>
@@ -251,9 +251,9 @@ export function LearnPageGuide({ onNavigate }: { onNavigate: (area: Area) => voi
 export function LibraryPageGuide({ onNavigate }: { onNavigate: (area: Area) => void }) {
   return (
     <section className={`${panel} mb-6 p-5 sm:p-8`}>
-      <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Regulatory Library</p>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight">Read every rule in plain English.</h2>
-      <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">Understand why the rule exists, who it affects, how it works and what the NBFC should do in practice.</p>
+      <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Library — Find and Apply the Rule</p>
+      <h2 className="mt-2 text-2xl font-semibold tracking-tight">Start with a legal question and trace it to the source.</h2>
+      <p className="mt-3 max-w-4xl text-sm leading-6 text-slate-600">Check who the rule applies to, what it requires, which paragraph supports it, when it took effect and whether it has changed.</p>
       <button type="button" onClick={() => onNavigate("coverage")} className="mt-5 inline-flex min-h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">Coverage Map: Acts &amp; Regulations</button>
     </section>
   );

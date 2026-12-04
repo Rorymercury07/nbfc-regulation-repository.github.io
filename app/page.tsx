@@ -1770,36 +1770,47 @@ const loanClauseGuide = [
 
 const learningPhases = [
   {
-    label: "01 · Understand",
+    label: "Understand the institution",
     range: "Modules 1–5",
     body: "What an NBFC is, how it evolved, categories, layers and registration.",
   },
   {
-    label: "02 · Fund & lend",
+    label: "See how the business works",
     range: "Modules 6–11",
     body: "Balance sheet, capital, lending lifecycle, products, loan agreements and pricing.",
   },
   {
-    label: "03 · Know & monitor",
+    label: "Follow the borrower journey",
     range: "Modules 12–18",
     body: "KYC, bureaus, asset quality, stress, digital lending, recovery and insolvency.",
   },
   {
-    label: "04 · Govern & assure",
+    label: "See how the NBFC is governed",
     range: "Modules 19–22",
     body: "Complaints, Compliance, internal audit and the external auditor.",
   },
   {
-    label: "05 · Report & protect",
+    label: "See how it is monitored and protected",
     range: "Modules 23–27",
     body: "RBI returns, supervision, fraud, cyber resilience and payment security.",
   },
   {
-    label: "06 · Connect it all",
+    label: "Put it together",
     range: "Module 28",
     body: "Run an NBFC for a year and follow the evidence from rule to closure.",
   },
 ];
+
+const learningStoryMoments = [
+  { through: 5, title: "Saarthi Finance is being built", body: "The promoters are deciding what the company will do, which NBFC category fits, how its SBR layer is identified and what must be ready before it starts lending." },
+  { through: 11, title: "Maya applies for a small-business loan", body: "Saarthi Finance now has to understand its balance sheet, fund the loan, underwrite Maya, explain the price and record the bargain clearly in the loan agreement." },
+  { through: 18, title: "Follow Maya from onboarding to repayment stress", body: "Maya completes KYC, enters the credit system and begins repaying. When cash flow weakens, Saarthi must recognise stress, communicate fairly and choose between resolution and lawful recovery." },
+  { through: 22, title: "A complaint tests Saarthi's governance", body: "Maya questions a charge and the way collection contact occurred. Saarthi's grievance, compliance and audit functions must show that the decision and process were controlled." },
+  { through: 27, title: "RBI asks how Saarthi knows its controls work", body: "Saarthi must produce reliable returns, fraud and cyber evidence, incident records and proof that payment systems and outsourced technology remain controlled." },
+  { through: 28, title: "Put Saarthi Finance's complete year together", body: "Connect the institution, product, borrower, default, complaint, control functions and regulatory evidence into one continuous NBFC story." },
+] as const;
+
+const learningStoryFor = (moduleNumber: number) => learningStoryMoments.find((moment) => moduleNumber <= moment.through) ?? learningStoryMoments[learningStoryMoments.length - 1];
 
 const learnGlossary = [
   ["NBFC", "A company whose principal business is a regulated financial activity, but which is not a bank."],
@@ -3455,8 +3466,8 @@ export default function Home() {
         >
           <div className="flex flex-col gap-4 border-b border-border pb-3">
             <div>
-              <p className="eyebrow">{primaryArea === "regulations" ? "Regulatory law library" : "Learn NBFCs"}</p>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight">{primaryArea === "regulations" ? "Learn how to find, read and apply the governing rule" : "From first question to practical understanding"}</h2>
+              <p className="eyebrow">{primaryArea === "regulations" ? "Library — Find and Apply the Rule" : "Understand — How an NBFC Works"}</p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight">{primaryArea === "regulations" ? "Investigate applicability, requirement, paragraph, timing and amendment" : "Follow business situations from set-up to borrower resolution"}</h2>
             </div>
             <TabsList variant="line" className="h-auto w-full justify-start overflow-x-auto">
               <TabsTrigger value="start" className={primaryArea === "learn" ? "" : "hidden"}>
@@ -3465,7 +3476,7 @@ export default function Home() {
               </TabsTrigger>
               <TabsTrigger value="learn" className={primaryArea === "learn" ? "" : "hidden"}>
                 <Compass />
-                Learning journey
+                How an NBFC works
               </TabsTrigger>
               <TabsTrigger value="products" className={primaryArea === "learn" ? "" : "hidden"}>
                 <BadgeIndianRupee />
@@ -3485,12 +3496,46 @@ export default function Home() {
               </TabsTrigger>
               <TabsTrigger value="regulations" className={primaryArea === "regulations" ? "" : "hidden"}>
                 <Scale />
-                Regulations course & library
+                Find &amp; apply the rule
               </TabsTrigger>
             </TabsList>
           </div>
           <TabsContent value="regulations" className="pt-5">
-            <RegulationsWorkbench regulations={regulations} details={regulationDetails} onOpenRegulation={(regulation) => setSelected(regulation)} />
+            <RegulationsWorkbench
+              regulations={regulations}
+              details={regulationDetails}
+              onOpenRegulation={(regulation) => setSelected(regulation)}
+              onOpenRecovery={() => {
+                selectPrimaryArea("regulations");
+                window.setTimeout(() => document.getElementById("recovery-insolvency")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+              }}
+              onOpenBusinessContext={(topic, regulationIds) => {
+                const explicitRoutes: Array<[RegExp, number]> = [
+                  [/architecture|read an rbi/i, 0],
+                  [/scale based/i, 3],
+                  [/registration|entry/i, 4],
+                  [/prudential/i, 6],
+                  [/income recognition|asset classification/i, 13],
+                  [/kyc|aml/i, 11],
+                  [/fair practices|key facts/i, 10],
+                  [/digital lending/i, 15],
+                  [/credit information/i, 12],
+                  [/outsourcing|governance/i, 19],
+                  [/recovery/i, 16],
+                  [/it|cybersecurity/i, 25],
+                  [/liquidity|alm/i, 6],
+                  [/fraud|financial crime/i, 24],
+                  [/returns|reporting/i, 22],
+                  [/corporate actions/i, 19],
+                  [/supervision|enforcement/i, 23],
+                ];
+                const explicitIndex = explicitRoutes.find(([pattern]) => pattern.test(topic))?.[1];
+                const relatedIndex = learningModules.findIndex((module) => module.ids.some((id) => regulationIds.includes(id)));
+                const targetIndex = explicitIndex ?? (relatedIndex >= 0 ? relatedIndex : 0);
+                selectPrimaryArea("learn");
+                window.setTimeout(() => openLearningModule(targetIndex), 50);
+              }}
+            />
           </TabsContent>
           <TabsContent value="history" className="pt-5">
             {(() => {
@@ -3659,7 +3704,7 @@ export default function Home() {
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[.18em] text-cyan-200">Start from zero</p>
                   <h3 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-.04em] sm:text-4xl">How does an NBFC actually work?</h3>
-                  <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">You do not need to know RBI regulations yet. Begin with one simple question and follow the institution from registration and lending through complaints, compliance, audit, fraud, cybersecurity and RBI supervision.</p>
+                  <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">You do not need to know RBI regulations yet. Follow Saarthi Finance and Maya, its fictional small-business borrower, from registration and lending through repayment, default, complaints, controls and RBI supervision.</p>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <Button
                       className="bg-cyan-200 text-slate-950 hover:bg-cyan-100"
@@ -3942,8 +3987,8 @@ export default function Home() {
                 <div className="grid gap-5 xl:grid-cols-[320px_minmax(0,1fr)]">
                   <aside className="rounded-3xl border border-border bg-card p-4 sm:p-5">
                     <div className="border-b border-border pb-4">
-                      <p className="eyebrow">Learning journey</p>
-                      <h3 className="mt-1 text-lg font-semibold">{learningModules.length} connected modules</h3>
+                    <p className="eyebrow">How an NBFC Works</p>
+                    <h3 className="mt-1 text-lg font-semibold">{learningModules.length} connected business situations</h3>
                       <div className="mt-4 h-2 overflow-hidden rounded-full bg-secondary">
                         <div
                           className="h-full rounded-full bg-primary transition-all"
@@ -4110,6 +4155,15 @@ export default function Home() {
                           <p className="mt-3 text-sm leading-7 text-amber-950">{module.whatIf}</p>
                         </section>
                       </div>
+                      <section className="rounded-2xl border border-cyan-200 bg-cyan-50 p-5">
+                        <p className="eyebrow text-cyan-900">Recurring case study · Saarthi Finance and Maya</p>
+                        <h4 className="mt-2 text-lg font-semibold text-cyan-950">{learningStoryFor(module.number).title}</h4>
+                        <p className="mt-2 text-sm leading-7 text-cyan-950/85">{learningStoryFor(module.number).body}</p>
+                        <div className="mt-4 border-t border-cyan-200 pt-4">
+                          <p className="text-xs font-semibold uppercase tracking-[.1em] text-cyan-800">What would you do next?</p>
+                          <p className="mt-2 text-sm font-semibold leading-6 text-cyan-950">{module.next}</p>
+                        </div>
+                      </section>
                       <section>
                         <p className="eyebrow">Key terms</p>
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -4123,8 +4177,8 @@ export default function Home() {
                       <section className="rounded-2xl border border-border bg-secondary/25 p-5">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                           <div>
-                            <p className="eyebrow">RBI source · optional deeper reading</p>
-                            <p className="mt-2 text-sm leading-6 text-muted-foreground">Open the related regulation only when you want clauses, layer applicability, deadlines and compliance evidence.</p>
+                            <p className="eyebrow">Want the legal requirements?</p>
+                            <p className="mt-2 text-sm leading-6 text-muted-foreground">Open the related Library regulation for applicability, the operative paragraph, deadlines, exceptions and compliance evidence.</p>
                           </div>
                           <div className="flex flex-wrap gap-2">
                             {module.ids.slice(0, 4).map((id) => {
@@ -4144,7 +4198,7 @@ export default function Home() {
                           Previous module
                         </Button>
                         <div className="max-w-xl text-right">
-                          <p className="text-xs font-semibold uppercase tracking-[.1em] text-muted-foreground">Next curiosity</p>
+                          <p className="text-xs font-semibold uppercase tracking-[.1em] text-muted-foreground">What would you do next?</p>
                           <p className="mt-1 text-sm font-semibold leading-6">{module.next}</p>
                         </div>
                         {activeLearningModule < learningModules.length - 1 ? (
