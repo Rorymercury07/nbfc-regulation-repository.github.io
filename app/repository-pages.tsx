@@ -20,6 +20,16 @@ const panel = "rounded-3xl border border-slate-200 bg-white shadow-sm";
 export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavigate, onOpenUpdate, advisory }: { updates: Update[]; query: string; onQueryChange: (value: string) => void; onSearch: () => void; onNavigate: (area: Area) => void; onOpenUpdate: (id: number) => void; advisory?: ReactNode }) {
   const latestSourceUpdates = [
     {
+      id: 40,
+      title: "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+      category: "Governance",
+      layers: ["BL", "ML", "UL", "TL"],
+      updated: "10 Dec 2026",
+      summary: "RBI’s voluntary, principle-based framework helps NBFCs and the wider financial-sector AI ecosystem adopt AI responsibly.",
+      highlights: ["Board AI strategy, proportionate risk controls, customer protection, security and independent assurance"],
+      sourceUrl: "./sources/rbi-responsible-adoption-of-ai-guidance-2026.pdf",
+    },
+    {
       id: 39,
       title: "Guidance on Regulatory Principles for Model Risk Management, 2026",
       category: "Governance",
@@ -38,15 +48,6 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
       summary: "Creates the current framework for unsecured call, notice and term-money transactions. Eligible NBFCs and HFCs may participate in term money, but Base Layer NBFCs are excluded.",
       highlights: ["Eligible NBFCs/HFCs outside BL may borrow and lend term money; aggregate borrowing is capped at 200% of the previous year-end Net Owned Fund"],
       sourceUrl: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0",
-    },
-    {
-      id: 30,
-      title: "Reserve Bank of India (Non-Banking Financial Companies - Compliance Function) Directions, 2026",
-      category: "Governance",
-      layers: ["ML", "UL"],
-      updated: "31 Jul 2026",
-      summary: "Establishes the Board-supervised compliance framework, including an independent Compliance function, Chief Compliance Officer, monitoring, testing and regulatory reporting.",
-      highlights: ["Applies to Middle and Upper Layer NBFCs; the compliance policy must be reviewed at least annually"],
     },
   ];
   const displayedUpdates = latestSourceUpdates;
@@ -135,9 +136,9 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500">What changed?</p>
                 <p className="mt-2 text-sm leading-5 text-slate-700">{update.highlights[0]}. Check the complete direction for conditions and exceptions.</p>
-                {update.id === 39 ? (
+                {update.id === 39 || update.id === 40 ? (
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-                    <button type="button" onClick={() => onOpenUpdate(39)} className="inline-flex text-sm font-semibold text-primary hover:underline">Read in brief</button>
+                    <button type="button" onClick={() => onOpenUpdate(update.id)} className="inline-flex text-sm font-semibold text-primary hover:underline">Read in brief</button>
                     <a href={update.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the regulation</a>
                   </div>
                 ) : "sourceUrl" in update ? (
@@ -160,6 +161,27 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
               </div>
               <p className="max-w-md text-sm leading-6 text-slate-500">Each item is labelled so readers can distinguish binding directions, judicial decisions, statistical releases and time-sensitive risk guidance.</p>
             </div>
+            <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70">
+              <summary className="flex cursor-pointer list-none items-start gap-4 p-5 marker:content-none sm:items-center">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-cyan-100 text-cyan-900"><FileCheck2 className="size-5" /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2"><span className="font-semibold text-slate-950">Draft changes to acquisition of NBFC shareholding or control</span><span className="rounded-full bg-cyan-100 px-2 py-0.5 text-[11px] font-semibold text-cyan-950">Draft consultation</span></span>
+                  <span className="mt-1 block text-sm leading-6 text-slate-600">Released 10 December 2026 · comments invited until 31 December 2026 · not yet an operative amendment</span>
+                </span>
+                <ChevronDown className="mt-2 size-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180 sm:mt-0" />
+              </summary>
+              <div className="border-t border-slate-200 bg-white p-5">
+                <p className="text-sm leading-6 text-slate-700"><strong className="text-slate-950">What RBI proposes:</strong> a 25% “significant holding” threshold, fit-and-proper assessment of significant shareholders and controllers, prior RBI approval through PRAVAAH, continuous monitoring, change reporting and clearer treatment of direct, indirect and beneficial holdings.</p>
+                <p className="mt-3 text-sm leading-6 text-slate-700"><strong className="text-slate-950">Important proposed timelines:</strong> the NBFC would forward an acquirer’s application within 60 days; an unlisted NBFC would give at least 30 days’ public notice after RBI approval; adverse fit-and-proper information would be reported within 30 days; and the proposed transition exercise would run for six months after final issuance.</p>
+                <p className="mt-3 text-sm leading-6 text-slate-600"><strong className="text-slate-900">Current-law position:</strong> this is only a draft. Continue using the effective 2025 Acquisition of Shareholding or Control Directions unless and until RBI issues final amendment directions.</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                  <button type="button" onClick={() => onOpenUpdate(20)} className="inline-flex text-sm font-semibold text-primary hover:underline">Open the current regulation note</button>
+                  <a href="./sources/rbi-draft-acquisition-shareholding-control-amendment-2026.pdf" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the repository draft PDF</a>
+                  <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5254" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the draft on RBI’s website</a>
+                  <a href="https://rbi.org.in/SCRIPTS/BS_PressReleaseDisplay.aspx?prid=64171" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">RBI Press Release 2026-2027/1693</a>
+                </div>
+              </div>
+            </details>
             <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70">
               <summary className="flex cursor-pointer list-none items-start gap-4 p-5 marker:content-none sm:items-center">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-900"><Scale className="size-5" /></span>
@@ -276,7 +298,7 @@ export function CoverageMapPage({ onBack, onOpenRegulation, onOpenRecovery }: { 
   const instruments: CoverageInstrument[] = [
     { topic: "Corporate governance", name: "Companies Act, 2013 and MCA Rules", covers: "Company formation, share capital, directors, Board process, accounts, audit and corporate filings.", relevance: "Forms the company-law layer beneath RBI governance requirements for every incorporated NBFC.", location: "Connected-law reference; detailed company-law coverage is being expanded.", status: "Partially covered", source: "https://www.mca.gov.in/content/mca/global/en/acts-rules/ebooks.html" },
     { topic: "Corporate governance", name: "Secretarial Standards", covers: "Standards for Board and general meetings issued by ICSI and recognised under company law.", relevance: "Supports defensible agendas, minutes, resolutions and governance evidence.", location: "Connected-law reference.", status: "Partially covered", source: "https://www.icsi.edu/member/secretarial-standards/" },
-    { topic: "Recovery and insolvency", name: "Negotiable Instruments Act, 1881", covers: "Cheque dishonour, statutory notice, complaint, presumptions and company-officer liability.", relevance: "May provide a Section 138 route when a repayment cheque representing an enforceable liability is dishonoured.", location: "Borrower Default, Recovery & Resolution hub — NI Act guide.", status: "Covered", source: "https://www.indiacode.nic.in/bitstream/123456789/2189/1/a1881-26.pdf", recovery: true },
+    { topic: "Recovery and insolvency", name: "Negotiable Instruments Act, 1881 (including the 2018 Amendment)", covers: "Cheque dishonour, statutory notice, complaint, presumptions, company-officer liability, interim compensation under Section 143A and appellate deposit under Section 148.", relevance: "May provide a Section 138 route when a repayment cheque representing an enforceable liability is dishonoured. The 2018 Amendment added court-controlled interim compensation and appellate-deposit mechanisms.", location: "Borrower Default, Recovery & Resolution hub — NI Act and 2018 Amendment guide.", status: "Covered", source: "https://www.indiacode.nic.in/bitstream/123456789/2189/1/a1881-26.pdf", recovery: true },
     { topic: "Recovery and insolvency", name: "Payment and Settlement Systems Act, 2007", covers: "Payment-system regulation and the Section 25 electronic-funds-transfer dishonour route.", relevance: "Relevant when a qualifying NACH, ECS or other electronic repayment instruction fails for the statutory reasons.", location: "Borrower Default, Recovery & Resolution hub — PSS Act guide.", status: "Covered", source: "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_2_33_00005_200751_1517807326929&filename=a2007-51.pdf&type=actfile", regulationId: 28, recovery: true },
     { topic: "Recovery and insolvency", name: "Insolvency and Bankruptcy Code, 2016", covers: "Corporate insolvency initiation, moratorium, claims, CoC, resolution plans and liquidation.", relevance: "A collective process for eligible corporate debtors; a payment default alone does not commence CIRP.", location: "Borrower Default, Recovery & Resolution hub — IBC source shelf.", status: "Covered", source: "https://ibbi.gov.in/legal-framework/act", recovery: true },
     { topic: "Recovery and insolvency", name: "IBBI CIRP and Liquidation Regulations", covers: "Claims, process conduct, information, plans, asset sales, secured-creditor treatment and distributions.", relevance: "Governs the procedure after the relevant insolvency or liquidation process begins.", location: "Borrower Default, Recovery & Resolution hub — IBC source shelf.", status: "Covered", source: "https://ibbi.gov.in/legal-framework", recovery: true },
@@ -285,6 +307,7 @@ export function CoverageMapPage({ onBack, onOpenRegulation, onOpenRecovery }: { 
     { topic: "Data privacy and technology", name: "Digital Personal Data Protection Act, 2023 and Rules", covers: "Digital personal-data processing, notices, lawful use, safeguards, rights and processor governance.", relevance: "Affects borrower, employee, partner and vendor data handled by an NBFC and its service providers.", location: "Connected-law reference; detailed rule mapping is being expanded.", status: "Partially covered", source: "https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf" },
     { topic: "Data privacy and technology", name: "Information Technology Act, 2000 and CERT-In directions", covers: "Electronic records, cyber incidents, security duties, log retention and incident reporting.", relevance: "Works alongside RBI cyber and technology directions for NBFC systems and outsourced services.", location: "Technology and cybersecurity regulation details.", status: "Partially covered", source: "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf", regulationId: 31 },
     { topic: "Data privacy and technology", name: "RBI technology, cybersecurity and digital-payment directions", covers: "IT governance, resilience, assurance, access, monitoring, incident response and payment controls.", relevance: "Applicability depends on the NBFC's layer, size, activity and whether it issues covered payment products.", location: "Regulatory Library — technology regulation details.", status: "Covered", source: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13592", regulationId: 31 },
+    { topic: "Data privacy and technology", name: "RBI Responsible Adoption of AI Guidance, 2026", covers: "AI strategy, risk tiering, lifecycle controls, third-party AI, customer protection, security, resilience and independent assurance.", relevance: "A voluntary and proportionate reference for NBFCs and other entities involved in AI-enabled financial services; it complements rather than replaces binding law.", location: "Regulatory Library — Responsible Adoption of Artificial Intelligence.", status: "Covered", source: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0", regulationId: 40 },
     { topic: "Financial crime", name: "Prevention of Money-laundering Act, 2002 and PML Rules", covers: "Money-laundering offences and the statutory customer-due-diligence and reporting framework.", relevance: "Underpins KYC, beneficial-ownership, record-keeping and FIU-IND reporting duties.", location: "Regulatory Library — KYC / AML.", status: "Covered", source: "https://fiuindia.gov.in/files/AML_Legislation/pmla_2002.html", regulationId: 9 },
     { topic: "Financial crime", name: "RBI KYC Directions", covers: "Customer identification, risk categorisation, beneficial ownership, ongoing due diligence and reporting controls.", relevance: "Core onboarding and monitoring framework for regulated NBFC relationships.", location: "Regulatory Library — KYC / AML detail.", status: "Covered", source: "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566", regulationId: 9 },
     { topic: "Foreign investment", name: "Foreign Exchange Management Act, 1999 and FDI policy", covers: "Cross-border capital, ownership, pricing, reporting and sectoral conditions.", relevance: "Relevant where the NBFC has or proposes foreign ownership, investment or cross-border transactions.", location: "Connected-law reference; detailed NBFC foreign-investment guide is planned.", status: "Planned", source: "https://dpiit.gov.in/foreign-direct-investment/foreign-direct-investment-policy" },
@@ -309,7 +332,7 @@ export function CoverageMapPage({ onBack, onOpenRegulation, onOpenRecovery }: { 
         <p className="mt-4 max-w-4xl text-base leading-7 text-slate-300">Get a quick view of the laws and regulatory materials covered in this repository. Select a source or detail link to open its legal text, NBFC relevance, practical explanation and related materials.</p>
         <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
           <span className="rounded-full bg-white/10 px-3 py-1.5">39 indexed regulations and reference sources</span>
-          <span className="rounded-full bg-white/10 px-3 py-1.5">Latest source copy added: 03 Dec 2026</span>
+          <span className="rounded-full bg-white/10 px-3 py-1.5">Latest source copy added: 10 Dec 2026</span>
           <span className="rounded-full bg-white/10 px-3 py-1.5">Coverage map reviewed: 04 Dec 2026</span>
         </div>
       </header>
@@ -344,7 +367,7 @@ export function CoverageMapPage({ onBack, onOpenRegulation, onOpenRecovery }: { 
   );
 }
 
-export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGrievance }: { onOpenRegulation: (id: number) => void; onOpenCoverage: () => void; onOpenGrievance: () => void }) {
+export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGrievance, recoveryOnly = false }: { onOpenRegulation: (id: number) => void; onOpenCoverage: () => void; onOpenGrievance: () => void; recoveryOnly?: boolean }) {
   const connected = [
     ["Data privacy", "DPDP Act and Rules"],
     ["Cybersecurity", "IT Act, CERT-In directions and RBI technology rules"],
@@ -366,8 +389,8 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
     },
     {
       situation: "A cheque issued towards repayment is returned unpaid",
-      laws: "Negotiable Instruments Act, 1881 — Sections 138–142",
-      conditions: "The cheque must represent a legally enforceable debt or liability and the presentation, notice, payment-opportunity, limitation and jurisdiction conditions must be satisfied.",
+      laws: "Negotiable Instruments Act, 1881 — Sections 138–142, with Sections 143A and 148 inserted by the 2018 Amendment",
+      conditions: "The cheque must represent a legally enforceable debt or liability and the presentation, notice, payment-opportunity, limitation and jurisdiction conditions must be satisfied. The 2018 mechanisms operate only through a court order and are not automatic recovery amounts.",
       process: "Present within validity → demand notice within 30 days of bank information → allow 15 days from receipt → assess complaint within the Section 142 period.",
       documents: "Loan documents, statement of account, cheque, return memo, notice, service proof, authority and limitation tracker.",
       target: "#ni-act-cheque-dishonour",
@@ -406,20 +429,22 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
     },
   ];
   return (
-    <section className={`${panel} mt-8 p-5 sm:p-8`}>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div><p className="text-sm font-semibold">The library also connects RBI directions to other laws.</p><p className="mt-1 text-xs leading-5 text-slate-500">Open the coverage map to see what is fully explained, partly covered or planned.</p></div>
-        <button type="button" onClick={onOpenCoverage} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">Coverage Map: Acts &amp; Regulations</button>
-      </div>
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
-        {connected.map(([title, body]) => (
-          <div key={title} className="rounded-xl bg-slate-50 p-4">
-            <p className="text-sm font-semibold">{title}</p>
-            <p className="mt-1 text-xs leading-5 text-slate-600">{body}</p>
-          </div>
-        ))}
-      </div>
-      <section id="recovery-insolvency" className="mt-7 scroll-mt-24 border-t border-slate-200 pt-7">
+    <section className={`${panel} ${recoveryOnly ? "p-5 sm:p-8" : "mt-8 p-5 sm:p-8"}`}>
+      {!recoveryOnly && <>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div><p className="text-sm font-semibold">The library also connects RBI directions to other laws.</p><p className="mt-1 text-xs leading-5 text-slate-500">Open the coverage map to see what is fully explained, partly covered or planned.</p></div>
+          <button type="button" onClick={onOpenCoverage} className="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">Coverage Map: Acts &amp; Regulations</button>
+        </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {connected.map(([title, body]) => (
+            <div key={title} className="rounded-xl bg-slate-50 p-4">
+              <p className="text-sm font-semibold">{title}</p>
+              <p className="mt-1 text-xs leading-5 text-slate-600">{body}</p>
+            </div>
+          ))}
+        </div>
+      </>}
+      <section id="recovery-insolvency" className={recoveryOnly ? "" : "mt-7 scroll-mt-24 border-t border-slate-200 pt-7"}>
         <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Central recovery hub</p>
         <h3 className="mt-2 text-2xl font-semibold tracking-tight">Borrower Default, Recovery &amp; Resolution</h3>
         <p className="mt-3 max-w-5xl text-sm leading-7 text-slate-600">Start with the borrower and the default—not with a favourite remedy. The routes below have different eligibility rules, notices, forums and timelines. They may also be affected by a moratorium, court order, restructuring standstill or another legal restriction.</p>
@@ -495,11 +520,12 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
         <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary">Recovery and Enforcement · Legal reference</p>
         <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-4xl">
-            <h3 className="text-2xl font-semibold tracking-tight">Negotiable Instruments Act, 1881 — Cheque Dishonour and Section 138</h3>
-            <p className="mt-3 text-sm leading-7 text-slate-600">For an NBFC, this law becomes relevant when a cheque given towards repayment is returned unpaid. Section 138 can provide a criminal-law remedy only where the cheque represents a legally enforceable debt or liability and every statutory condition is met. A missed EMI or returned cheque does not automatically create an offence.</p>
+            <h3 className="text-2xl font-semibold tracking-tight">Negotiable Instruments Act, 1881 — Cheque Dishonour, Section 138 and the 2018 Amendment</h3>
+            <p className="mt-3 text-sm leading-7 text-slate-600">For an NBFC, this law becomes relevant when a cheque given towards repayment is returned unpaid. Section 138 can provide a criminal-law remedy only where the cheque represents a legally enforceable debt or liability and every statutory condition is met. A missed EMI or returned cheque does not automatically create an offence. The Negotiable Instruments (Amendment) Act, 2018 inserted Sections 143A and 148; it did not replace the Section 138 notice and complaint process.</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
             <a href="./sources/negotiable-instruments-act-1881.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">Repository Act copy</a>
+            <a href="./sources/negotiable-instruments-amendment-act-2018.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 px-4 text-sm font-semibold text-primary hover:bg-slate-50">2018 Amendment copy</a>
             <a href="https://www.indiacode.nic.in/bitstream/123456789/2189/1/a1881-26.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">Current official text</a>
           </div>
         </div>
@@ -507,6 +533,12 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
         <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-5 text-blue-950">
           <p className="font-semibold">Security cheque: the practical rule</p>
           <p className="mt-2 text-sm leading-7">Calling a cheque a “security cheque” does not by itself keep it outside Section 138. The key question is whether an enforceable repayment amount had become due when the cheque was presented. A cheque should not be presented before the secured instalment or loan amount matures, and the account records must show the amount actually due.</p>
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-cyan-200 bg-cyan-50 p-5 text-cyan-950">
+          <p className="font-semibold">What changed through the 2018 Amendment?</p>
+          <p className="mt-2 text-sm leading-7">The Negotiable Instruments (Amendment) Act, 2018 added two court-controlled mechanisms. Under <strong>Section 143A</strong>, the trial court may order interim compensation of up to 20% of the cheque amount in the specified trial stages. Under <strong>Section 148</strong>, an appellate court may order a drawer appealing a conviction to deposit at least 20% of the fine or compensation awarded by the trial court. These provisions supplement the existing cheque-dishonour process; they do not make payment automatic merely because a cheque has been returned.</p>
+          <p className="mt-2 text-sm leading-7">The ordered amount is generally payable or depositable within 60 days, with a further extension of up to 30 days for sufficient cause. If the drawer is acquitted, the relevant amount may have to be repaid with interest at the RBI bank rate in accordance with the applicable provision.</p>
         </div>
 
         <div className="mt-7 overflow-x-auto rounded-2xl border border-slate-200">
@@ -519,7 +551,8 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
               <tr><td className="p-4 align-top font-semibold">Section 139</td><td className="p-4 leading-6 text-slate-600">Presumes, unless rebutted, that the holder received the cheque towards a debt or liability. It helps the holder, but does not remove the need to prove the statutory process and preserve the underlying loan records.</td></tr>
               <tr><td className="p-4 align-top font-semibold">Section 141</td><td className="p-4 leading-6 text-slate-600">Where the drawer is a company, liability may extend to the company and persons who were in charge of and responsible for its business when the offence occurred. Other officers may be liable where consent, connivance or neglect is proved. Every director is not automatically liable merely because of title.</td></tr>
               <tr><td className="p-4 align-top font-semibold">Section 142</td><td className="p-4 leading-6 text-slate-600">Requires a written complaint by the payee or holder in due course, sets the filing period and identifies the competent court and territorial jurisdiction.</td></tr>
-              <tr><td className="p-4 align-top font-semibold">Sections 143A and 148</td><td className="p-4 leading-6 text-slate-600">Permit the trial court to order interim compensation in specified circumstances and the appellate court to order a deposit during an appeal. These are discretionary court powers subject to the statutory conditions, not automatic payments.</td></tr>
+              <tr><td className="p-4 align-top font-semibold">Section 143A — inserted in 2018</td><td className="p-4 leading-6 text-slate-600">Allows the trial court, at the stages specified in the section, to order interim compensation not exceeding 20% of the cheque amount. Payment is due within 60 days of the order, extendable by up to 30 days for sufficient cause. Acquittal triggers the statutory repayment rule with RBI bank-rate interest.</td></tr>
+              <tr><td className="p-4 align-top font-semibold">Section 148 — inserted in 2018</td><td className="p-4 leading-6 text-slate-600">Allows the appellate court, when the drawer appeals a conviction, to order a deposit of at least 20% of the fine or compensation awarded by the trial court. It is additional to any interim compensation under Section 143A and follows the statutory payment, release and repayment conditions.</td></tr>
               <tr><td className="p-4 align-top font-semibold">Section 147</td><td className="p-4 leading-6 text-slate-600">Makes offences under the Act compoundable, allowing a legally recorded settlement of the offence.</td></tr>
             </tbody>
           </table>
@@ -572,6 +605,7 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
           <p className="mt-2 text-sm leading-6 text-slate-600">Some consolidated copies of the Act still reproduce references to the Code of Criminal Procedure, 1973. The Bharatiya Nagarik Suraksha Sanhita, 2023 came into force on 1 July 2024. Before issuing a notice or filing a complaint, counsel should verify the current procedural law, transition/savings rules and the latest binding judgments.</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             <a href="https://rbi.org.in/commonman/english/scripts/Notification.aspx?Id=961" target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">RBI: three-month cheque validity</a>
+            <a href="./sources/negotiable-instruments-amendment-act-2018.pdf" target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">Negotiable Instruments (Amendment) Act, 2018</a>
             <a href="https://api.sci.gov.in/supremecourt/2022/12508/12508_2022_2_1501_38899_Judgement_11-Oct-2022.pdf" target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">Supreme Court: security cheque principle</a>
             <a href="https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf" target="_blank" rel="noreferrer" className="text-sm font-semibold text-primary hover:underline">BNSS, 2023</a>
           </div>
@@ -606,7 +640,7 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
                 ["2. Confirm the enforceable liability", "Reconcile the instruction to the instalment or other amount legally due and preserve the underlying loan and account records."],
                 ["3. Send the written demand", "The beneficiary must issue written demand within 30 days after receiving information from the bank about the dishonour."],
                 ["4. Allow 15 days for payment", "The payer has 15 days from receipt of the notice to make payment. Failure after this period is part of the statutory trigger."],
-                ["5. Review the complaint route", "Before filing, review Section 25(5), Section 28 and the provisions of Chapter XVII of the NI Act that apply so far as the circumstances admit. Do not assume every cheque-specific rule applies identically."],
+                ["5. Review the complaint route", "Before filing, review Section 25(5), Section 28 and the current provisions of Chapter XVII of the NI Act, as amended, that apply so far as the circumstances admit. The 2018 additions should be considered where legally relevant, but do not assume every cheque-specific rule applies identically."],
               ].map(([title, body]) => (
                 <li key={title} className="grid gap-2 py-4 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-5"><p className="font-semibold text-slate-950">{title}</p><p className="text-sm leading-6 text-slate-600">{body}</p></li>
               ))}
@@ -626,8 +660,8 @@ export function ConnectedLawsGuide({ onOpenRegulation, onOpenCoverage, onOpenGri
           </aside>
         </div>
         <div className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <p className="font-semibold text-amber-950">Do not merge the NI Act and PSS Act timelines</p>
-          <p className="mt-2 text-sm leading-6 text-amber-950/85">Both routes contain a 30-day demand-notice step and a 15-day payment opportunity, but they begin from different instruments and statutory conditions. A cheque case requires the NI Act analysis; an electronic-transfer case requires the Section 25 analysis, system records and the qualifying electronic return reason.</p>
+          <p className="font-semibold text-amber-950">Do not merge the amended NI Act and PSS Act timelines</p>
+          <p className="mt-2 text-sm leading-6 text-amber-950/85">Both routes contain a 30-day demand-notice step and a 15-day payment opportunity, but they begin from different instruments and statutory conditions. A cheque case requires analysis of the NI Act as currently amended, including the 2018 additions where relevant; an electronic-transfer case requires the Section 25 analysis, system records and the qualifying electronic return reason.</p>
           <a href="https://www.rbi.org.in/scripts/FAQDisplay.aspx?Id=73" target="_blank" rel="noreferrer" className="mt-3 inline-flex text-sm font-semibold text-amber-950 underline underline-offset-2">Read RBI's PSS Act FAQs</a>
         </div>
       </section>

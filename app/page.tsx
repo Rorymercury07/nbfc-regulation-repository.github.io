@@ -2508,7 +2508,8 @@ export default function Home() {
       [/underwriting|credit appraisal|end use|related party lending/, [26]],
       [/ncd|factoring|virtual asset|electronic payment/, [27]],
       [/payment system|settlement/, [28]],
-      [/model risk|credit model|scoring model|machine learning|artificial intelligence|generative ai|agentic ai|hallucination|model drift|model validation/, [39, 31, 11]],
+      [/responsible ai|ai strategy|ai policy|ai agent|agentic ai|generative ai|artificial intelligence/, [40, 39, 31, 11]],
+      [/model risk|credit model|scoring model|machine learning|hallucination|model drift|model validation/, [39, 40, 31, 11]],
     ];
     const scored = regulations
       .map((reg) => {
@@ -2661,7 +2662,7 @@ export default function Home() {
             }}
             onOpenRecovery={() => {
               selectPrimaryArea("regulations");
-              window.setTimeout(() => document.getElementById("recovery-insolvency")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+              window.setTimeout(() => document.getElementById("recovery-hub-tab")?.click(), 50);
             }}
           />
         )}
@@ -3505,10 +3506,20 @@ export default function Home() {
               regulations={regulations}
               details={regulationDetails}
               onOpenRegulation={(regulation) => setSelected(regulation)}
-              onOpenRecovery={() => {
-                selectPrimaryArea("regulations");
-                window.setTimeout(() => document.getElementById("recovery-insolvency")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-              }}
+              recoveryContent={
+                <ConnectedLawsGuide
+                  recoveryOnly
+                  onOpenRegulation={(id) => {
+                    const regulation = regulations.find((item) => item.id === id);
+                    if (regulation) setSelected(regulation);
+                  }}
+                  onOpenCoverage={() => selectPrimaryArea("coverage")}
+                  onOpenGrievance={() => {
+                    selectPrimaryArea("learn");
+                    window.setTimeout(() => openLearningModule(18), 50);
+                  }}
+                />
+              }
               onOpenBusinessContext={(topic, regulationIds) => {
                 const explicitRoutes: Array<[RegExp, number]> = [
                   [/architecture|read an rbi/i, 0],
@@ -4039,7 +4050,7 @@ export default function Home() {
                             className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-xl border border-primary/20 bg-primary/5 px-4 text-sm font-semibold text-primary hover:bg-primary/10"
                           >
                             <Scale className="size-4" />
-                            Read the Section 138 cheque-dishonour guide
+                            Read the Section 138 and 2018 Amendment guide
                           </button>
                         )}
                       </section>
@@ -4095,7 +4106,13 @@ export default function Home() {
                                   type="button"
                                   onClick={() => {
                                     selectPrimaryArea("regulations");
-                                    window.setTimeout(() => document.getElementById(module.libraryTarget ?? "")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+                                    window.setTimeout(() => {
+                                      if (module.libraryTarget === "recovery-insolvency") {
+                                        document.getElementById("recovery-hub-tab")?.click();
+                                        return;
+                                      }
+                                      document.getElementById(module.libraryTarget ?? "")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                                    }, 50);
                                   }}
                                   className="mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary/90"
                                 >
@@ -4285,19 +4302,6 @@ export default function Home() {
             />
           </TabsContent>
         </Tabs>
-        {primaryArea === "regulations" && (
-          <ConnectedLawsGuide
-            onOpenRegulation={(id) => {
-              const regulation = regulations.find((item) => item.id === id);
-              if (regulation) setSelected(regulation);
-            }}
-            onOpenCoverage={() => selectPrimaryArea("coverage")}
-            onOpenGrievance={() => {
-              selectPrimaryArea("learn");
-              window.setTimeout(() => openLearningModule(18), 50);
-            }}
-          />
-        )}
       </div>
 
       {feedbackConfigured && <FeedbackSection />}
@@ -4573,10 +4577,10 @@ export default function Home() {
                   ))}
                 </div>
                 <SheetTitle className="max-w-3xl text-2xl leading-tight sm:text-3xl">{selected.title}</SheetTitle>
-                <SheetDescription className="max-w-3xl text-sm leading-6">{selected.id === 39 ? 'A short, plain-language note on RBI’s released model-risk guidance, with links to the complete PDF and the RBI press release.' : 'A practical explanation of who must follow this direction, what it requires and what evidence should be kept.'}</SheetDescription>
+                <SheetDescription className="max-w-3xl text-sm leading-6">{selected.id === 39 ? 'A short, plain-language note on RBI’s released model-risk guidance, with links to the complete PDF and the RBI press release.' : selected.id === 40 ? 'A beginner-first explanation of RBI’s voluntary responsible-AI guidance, its practical safeguards and official sources.' : 'A practical explanation of who must follow this direction, what it requires and what evidence should be kept.'}</SheetDescription>
                 <div className="flex items-center gap-1.5 pt-1 text-xs text-muted-foreground">
                   <Clock3 className="size-3.5" />
-                  {selected.id === 39 ? 'RBI guidance issued: ' : 'Source copy in this folder: '}{selected.updated}
+                  {selected.id === 39 || selected.id === 40 ? 'RBI guidance issued: ' : 'Source copy in this folder: '}{selected.updated}
                 </div>
               </SheetHeader>
               <div className="space-y-10 p-6 sm:p-9">
@@ -4591,6 +4595,20 @@ export default function Home() {
                     </div>
                   </div>
                 </section>
+
+                {selected.id === 20 && (
+                  <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
+                    <p className="eyebrow text-amber-800">Draft consultation—not current law</p>
+                    <h3 className="mt-1 text-lg font-semibold text-amber-950">RBI proposed amendments on 10 December 2026</h3>
+                    <p className="mt-2 text-sm leading-7 text-amber-950">The draft proposes a 25% significant-holding threshold, expanded direct and indirect holding calculations, Board-approved fit-and-proper criteria, PRAVAAH processing and continuing monitoring of significant shareholders and controllers. Comments are invited until 31 December 2026.</p>
+                    <p className="mt-2 text-sm leading-7 text-amber-950"><strong>Until final directions are issued, continue applying the operative 2025 Direction, including its current threshold and approval requirements.</strong></p>
+                    <div className="mt-4 flex flex-wrap gap-4">
+                      <a href="./sources/rbi-draft-acquisition-shareholding-control-amendment-2026.pdf" target="_blank" rel="noreferrer" className="text-sm font-semibold text-amber-950 underline underline-offset-2">Repository draft PDF</a>
+                      <a href="https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5254" target="_blank" rel="noreferrer" className="text-sm font-semibold text-amber-950 underline underline-offset-2">Draft on RBI website</a>
+                      <a href="https://rbi.org.in/SCRIPTS/BS_PressReleaseDisplay.aspx?prid=64171" target="_blank" rel="noreferrer" className="text-sm font-semibold text-amber-950 underline underline-offset-2">RBI press release</a>
+                    </div>
+                  </section>
+                )}
 
                 {selected.id === 39 && (
                   <section>
@@ -4618,9 +4636,15 @@ export default function Home() {
                       <span className="text-sm text-blue-900">DoR.ORG.REC.271/26-01-001/2026-27 · 3 December 2026</span>
                     </div>
                   </section>
+                ) : selected.id === 40 ? (
+                  <section className="rounded-2xl border border-blue-200 bg-blue-50 p-5 sm:p-6">
+                    <p className="eyebrow text-blue-800">Applicability in one line</p>
+                    <p className="mt-2 text-base leading-7 text-blue-950"><strong>The RAAI Guidance is not split into BL, ML and UL rulebooks.</strong> It is a voluntary reference for all participants in AI-enabled financial services, including NBFCs, applied proportionately to the entity’s role and the materiality, complexity, autonomy and impact of the AI use case.</p>
+                    <p className="mt-3 text-sm font-semibold text-blue-900">Paragraphs 4–10</p>
+                  </section>
                 ) : <LayerPanel regulationId={selected.id} selectedLayer={layer} />}
 
-                {selected.id !== 39 && <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
+                {selected.id !== 39 && selected.id !== 40 && <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr]">
                   <section>
                     <p className="eyebrow">Does this apply to us?</p>
                     <h3 className="mt-1 text-lg font-semibold">Who should use this direction</h3>
@@ -4646,8 +4670,8 @@ export default function Home() {
                 </div>}
 
                 <section>
-                  <p className="eyebrow">{selected.id === 39 ? 'The crux in ten easy points' : 'What the NBFC must do'}</p>
-                  <h3 className="mt-1 text-lg font-semibold">{selected.id === 39 ? 'What the released guidance requires' : 'Main obligations, translated into actions'}</h3>
+                  <p className="eyebrow">{selected.id === 39 || selected.id === 40 ? 'The crux in ten easy points' : 'What the NBFC must do'}</p>
+                  <h3 className="mt-1 text-lg font-semibold">{selected.id === 39 ? 'What the released guidance requires' : selected.id === 40 ? 'How to use the voluntary guidance in practice' : 'Main obligations, translated into actions'}</h3>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {selectedDetails.requirements.map((item, index) => (
                       <div key={item} className="flex gap-3 rounded-xl border border-border bg-card p-4 text-[15px] leading-6">
@@ -4668,6 +4692,19 @@ export default function Home() {
                     <div className="mt-4 flex flex-wrap gap-3">
                       <a href="./sources/rbi-model-risk-management-guidance-2026.pdf" target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">Read the full RBI guidance (PDF)</a>
                       <a href="https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113" target="_blank" rel="noreferrer" className="inline-flex rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold hover:bg-secondary">View the RBI press release</a>
+                    </div>
+                  </section>
+                )}
+
+                {selected.id === 40 && (
+                  <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+                    <p className="eyebrow">Read the primary sources</p>
+                    <h3 className="mt-1 text-lg font-semibold">Check the complete RBI guidance</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">The Guidance is voluntary and complements existing legal and regulatory requirements. Use the complete text when designing or reviewing an AI governance framework.</p>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      <a href="./sources/rbi-responsible-adoption-of-ai-guidance-2026.pdf" target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">Read the repository PDF</a>
+                      <a href="https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0" target="_blank" rel="noreferrer" className="inline-flex rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold hover:bg-secondary">Open RBI guidance</a>
+                      <a href="https://rbi.org.in/SCRIPTS/BS_PressReleaseDisplay.aspx?prid=64170" target="_blank" rel="noreferrer" className="inline-flex rounded-lg border border-border bg-background px-4 py-2.5 text-sm font-semibold hover:bg-secondary">RBI press release</a>
                     </div>
                   </section>
                 )}
