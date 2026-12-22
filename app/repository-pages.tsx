@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, ChevronDown, FileCheck2, FileSearch, GraduationCap, Landmark, LibraryBig, Scale, Search, ShieldCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { governanceAmendment2026, governanceAmendmentPdf } from "./new-regulations";
 
 type Area = "home" | "learn" | "regulations" | "coverage" | "establish" | "compliance" | "research";
 type Update = {
@@ -19,6 +20,7 @@ const panel = "rounded-3xl border border-slate-200 bg-white shadow-sm";
 
 export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavigate, onOpenUpdate, advisory }: { updates: Update[]; query: string; onQueryChange: (value: string) => void; onSearch: () => void; onNavigate: (area: Area) => void; onOpenUpdate: (id: number) => void; advisory?: ReactNode }) {
   const latestSourceUpdates = [
+    { ...governanceAmendment2026, sourceUrl: governanceAmendmentPdf },
     {
       id: 40,
       title: "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
@@ -50,7 +52,7 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
       sourceUrl: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0",
     },
   ];
-  const displayedUpdates = latestSourceUpdates;
+  const displayedUpdates = latestSourceUpdates.slice(0, 3);
 
   return (
     <section className="space-y-6">
@@ -136,7 +138,7 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="text-xs font-semibold uppercase tracking-[.12em] text-slate-500">What changed?</p>
                 <p className="mt-2 text-sm leading-5 text-slate-700">{update.highlights[0]}. Check the complete direction for conditions and exceptions.</p>
-                {update.id === 39 || update.id === 40 ? (
+                {typeof update.id === "number" ? (
                   <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                     <button type="button" onClick={() => onOpenUpdate(update.id)} className="inline-flex text-sm font-semibold text-primary hover:underline">Read in brief</button>
                     <a href={update.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the regulation</a>
@@ -197,7 +199,7 @@ export function RepositoryHome({ updates, query, onQueryChange, onSearch, onNavi
                 <p className="mt-3 text-sm leading-6 text-slate-700"><strong className="text-slate-950">Important limitation:</strong> this does not make Regulation 21A optional. The 45-day contribution obligation and the 90-day obligation to pay excess realised value remain relevant. Under Regulation 21A(3), non-compliance with those payment requirements can bring the secured asset into the liquidation estate.</p>
                 <p className="mt-3 text-sm leading-6 text-slate-600"><strong className="text-slate-900">Application and outcome:</strong> the liquidator, Ms. Palak Swapnil Desai, applied under Section 35 of the IBC for ASREC and IDBI Bank to return the non-relinquished secured assets. The NCLT dismissed the application. The order also discusses Sections 52 and 53 of the IBC, Regulation 21A(2)-(3), and the SARFAESI enforcement process.</p>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                  <a href="./cases/ms-palak-swapnil-desai-714999.pdf" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the full NCLT judgment</a>
+                  <a href="./cases/nclt-mumbai-palak-swapnil-desai-v-asrec-india-regulation-21a-2026.pdf" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the full NCLT judgment</a>
                   <a href="https://www.livelawbiz.com/nclt/secured-creditors-need-not-realise-security-within-90-days-to-avoid-reversion-of-assets-to-liquidation-estate-nclt-mumbai-560584" target="_blank" rel="noreferrer" className="inline-flex text-sm font-semibold text-primary hover:underline">Read the reported case update</a>
                 </div>
               </div>
@@ -307,6 +309,7 @@ export function CoverageMapPage({ onBack, onOpenRegulation, onOpenRecovery }: { 
     { topic: "Data privacy and technology", name: "Digital Personal Data Protection Act, 2023 and Rules", covers: "Digital personal-data processing, notices, lawful use, safeguards, rights and processor governance.", relevance: "Affects borrower, employee, partner and vendor data handled by an NBFC and its service providers.", location: "Connected-law reference; detailed rule mapping is being expanded.", status: "Partially covered", source: "https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf" },
     { topic: "Data privacy and technology", name: "Information Technology Act, 2000 and CERT-In directions", covers: "Electronic records, cyber incidents, security duties, log retention and incident reporting.", relevance: "Works alongside RBI cyber and technology directions for NBFC systems and outsourced services.", location: "Technology and cybersecurity regulation details.", status: "Partially covered", source: "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf", regulationId: 31 },
     { topic: "Data privacy and technology", name: "RBI technology, cybersecurity and digital-payment directions", covers: "IT governance, resilience, assurance, access, monitoring, incident response and payment controls.", relevance: "Applicability depends on the NBFC's layer, size, activity and whether it issues covered payment products.", location: "Regulatory Library — technology regulation details.", status: "Covered", source: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13592", regulationId: 31 },
+    { topic: "Governance and control functions", name: "RBI NBFC Governance Second Amendment Directions, 2026", covers: "CCO and HIA appointments, compliance risk assessment and testing, risk-based internal audit, risk committees and CRO thresholds.", relevance: "Effective 1 April 2027. Includes covered Base Layer NBFCs, with distinct triggers for the board-level RMC and CRO.", location: "Regulatory Library — Governance amendment.", status: "Covered", source: governanceAmendmentPdf, regulationId: governanceAmendment2026.id },
     { topic: "Data privacy and technology", name: "RBI Responsible Adoption of AI Guidance, 2026", covers: "AI strategy, risk tiering, lifecycle controls, third-party AI, customer protection, security, resilience and independent assurance.", relevance: "A voluntary and proportionate reference for NBFCs and other entities involved in AI-enabled financial services; it complements rather than replaces binding law.", location: "Regulatory Library — Responsible Adoption of Artificial Intelligence.", status: "Covered", source: "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0", regulationId: 40 },
     { topic: "Financial crime", name: "Prevention of Money-laundering Act, 2002 and PML Rules", covers: "Money-laundering offences and the statutory customer-due-diligence and reporting framework.", relevance: "Underpins KYC, beneficial-ownership, record-keeping and FIU-IND reporting duties.", location: "Regulatory Library — KYC / AML.", status: "Covered", source: "https://fiuindia.gov.in/files/AML_Legislation/pmla_2002.html", regulationId: 9 },
     { topic: "Financial crime", name: "RBI KYC Directions", covers: "Customer identification, risk categorisation, beneficial ownership, ongoing due diligence and reporting controls.", relevance: "Core onboarding and monitoring framework for regulated NBFC relationships.", location: "Regulatory Library — KYC / AML detail.", status: "Covered", source: "https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566", regulationId: 9 },
@@ -331,7 +334,7 @@ export function CoverageMapPage({ onBack, onOpenRegulation, onOpenRecovery }: { 
         <h1 className="mt-3 text-3xl font-semibold tracking-[-.035em] sm:text-4xl">Coverage Map: Acts &amp; Regulations</h1>
         <p className="mt-4 max-w-4xl text-base leading-7 text-slate-300">Get a quick view of the laws and regulatory materials covered in this repository. Select a source or detail link to open its legal text, NBFC relevance, practical explanation and related materials.</p>
         <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
-          <span className="rounded-full bg-white/10 px-3 py-1.5">39 indexed regulations and reference sources</span>
+          <span className="rounded-full bg-white/10 px-3 py-1.5">40 indexed regulations and reference sources</span>
           <span className="rounded-full bg-white/10 px-3 py-1.5">Latest source copy added: 10 Dec 2026</span>
           <span className="rounded-full bg-white/10 px-3 py-1.5">Coverage map reviewed: 04 Dec 2026</span>
         </div>

@@ -3,6 +3,15 @@ export type LayerRule = { position: string; explanation: string; clause: string 
 export type LayerGuide = { source: string; scope: string; rules: Record<Layer, LayerRule> };
 
 const guide: Record<number, LayerGuide> = {
+  41: {
+    source: 'RBI NBFC Governance Second Amendment Directions, 2026',
+    scope: 'Effective 1 April 2027. Check amended paragraph 3 for category scope and apply the deposit status and audited asset tests separately.',
+    rules: {
+      BL: { position: 'CCO, HIA and risk-based internal audit', explanation: 'Covered Base Layer NBFCs may designate suitably senior officers as CCO and HIA. Annual compliance risk assessment, representative testing and risk-based internal audit apply. The paragraph 18H advance-intimation rule starts at Middle Layer.', clause: 'Paragraphs 11A, 11F, 11H–11J and 18H' },
+      ML: { position: 'Control functions and advance intimation', explanation: 'Apply the CCO, HIA, compliance and internal audit requirements and the paragraph 18H notice rule. Board-level RMC and CRO requirements apply to deposit takers and covered NBFCs with audited assets of ₹5,000 crore or more.', clause: 'Paragraphs 9, 11A–11J, 18A–18B and 18H' },
+      UL: { position: 'Control functions, board-level RMC and CRO', explanation: 'Apply the control-function and advance-intimation requirements. A covered Upper Layer entity meeting the asset threshold has a board-level RMC and a CRO-led risk management function.', clause: 'Paragraphs 11A–11J and 18A–18H' },
+    },
+  },
   1: { source: 'Registration, Exemptions and Framework for Scale Based Regulation Directions, 2025', scope: 'Classification also depends on category, deposit status, group assets and RBI identification.', rules: {
     BL: { position: 'Classification route', explanation: 'Generally non-deposit taking entities below ₹1,000 crore, with named categories fixed in BL.', clause: 'Paragraphs 10, 15(1)' },
     ML: { position: 'Classification route', explanation: 'Non-deposit taking entities at ₹1,000 crore or more; deposit takers and specified categories may enter ML irrespective of own size.', clause: 'Paragraphs 11, 15(2)–(3), 17–23' },

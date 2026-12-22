@@ -3,7 +3,22 @@
 export type NewRegulation = { id: number; title: string; short: string; category: string; layers: string[]; status: 'Core' | 'Specialist' | 'Reference'; updated: string; summary: string; highlights: string[] };
 export type NewRegulationDetail = { applies: string; requirements: string[]; timing: string[]; checks: string[]; related: number[] };
 
+export const governanceAmendment2026 = {
+  id: 41,
+  title: 'NBFC Governance Second Amendment Directions, 2026',
+  short: 'Governance amendment',
+  category: 'Governance',
+  layers: ['BL', 'ML', 'UL'],
+  status: 'Core',
+  updated: '22 Dec 2026',
+  summary: 'From 1 April 2027, covered NBFCs, including Base Layer entities, must have a Chief Compliance Officer, a Head of Internal Audit, annual compliance risk assessments and risk-based internal audit.',
+  highlights: ['Effective 1 April 2027', 'Base Layer can designate suitably senior officers', 'Separate thresholds for a board-level risk committee and Chief Risk Officer'],
+} satisfies NewRegulation;
+
+export const governanceAmendmentPdf = './sources/rbi-nbfc-governance-second-amendment-directions-2026.pdf';
+
 export const newRegulations: NewRegulation[] = [
+  governanceAmendment2026,
   { id: 31, title: 'Cybersecurity, Technology Risk & Resilience', short: 'Cybersecurity', category: 'Operations', layers: ['BL','ML','UL'], status: 'Core', updated: '31 Jul 2026', summary: 'Sets a scaled technology and cyber-control framework: lighter baseline for smaller BL entities, fuller IT governance for larger BL entities, and a separate ML/UL chapter.', highlights: ['BL below ₹500 crore: Chapter III', 'BL at ₹500 crore+: Chapter IV', 'ML/UL excluding CICs: Chapter V'] },
   { id: 32, title: 'Digital Payment Security Controls', short: 'Payment security', category: 'Payments', layers: ['BL','ML','UL'], status: 'Specialist', updated: '31 Jul 2026', summary: 'Protects digital payment services offered by an NBFC that issues credit cards, including web/mobile apps, authentication, fraud controls and reconciliation.', highlights: ['Credit-card issuers only', 'Board policy reviewed annually', 'Reconciliation: not later than 24 hours'] },
   { id: 33, title: 'Fraud Risk Management', short: 'Fraud risk', category: 'Financial crime', layers: ['BL','ML','UL'], status: 'Core', updated: '31 Jul 2026', summary: 'Explains how covered NBFCs prevent, detect, classify and report fraud, with an additional early-warning system for ML and UL.', highlights: ['BL: ₹500 crore+ only', 'ML/UL: early-warning system', 'Fraud report: within 14 days of classification'] },
@@ -17,6 +32,7 @@ export const newRegulations: NewRegulation[] = [
 ];
 
 export const newRegulationNames: Record<number, string> = {
+  41: 'Reserve Bank of India (Non-Banking Financial Companies – Governance) Second Amendment Directions, 2026',
   31: 'Reserve Bank of India (Non-Banking Financial Companies – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026',
   32: 'Reserve Bank of India (Non-Banking Financial Companies – Digital Payment Security Controls) Directions, 2026',
   33: 'Reserve Bank of India (Non-Banking Financial Companies – Fraud Risk Management) Directions, 2026',
@@ -30,6 +46,7 @@ export const newRegulationNames: Record<number, string> = {
 };
 
 export const newRegulationFiles: Record<number, string> = {
+  41: 'RBI NBFC Directions - Governance Second Amendment 2026.pdf',
   31: 'Cybersecurity Technology Risk Resilience and Assurance Framework Directions 2026.pdf',
   32: 'Digital Payment Security Controls Directions 2026.pdf',
   33: 'Fraud Risk Management Directions 2026.pdf',
@@ -43,6 +60,27 @@ export const newRegulationFiles: Record<number, string> = {
 };
 
 export const newRegulationDetails: Record<number, NewRegulationDetail> = {
+  41: {
+    applies: 'For NBFCs within the amended Governance Directions, including covered Base Layer entities. Check paragraph 3 of the principal Directions as amended before applying the provisions to a specialised category.',
+    requirements: [
+      'Paragraphs 11A–11G — Establish independent Compliance and Internal Audit functions with Board-approved policies. Appoint or designate a Chief Compliance Officer (CCO) and Head of Internal Audit (HIA). Base Layer entities may designate suitably senior officers. The officers report functionally to the Board or Audit Committee of the Board and meet it privately at least quarterly.',
+      'Paragraph 11H — Place an annual compliance risk assessment before the Board or its Audit Committee and carry out representative compliance testing.',
+      'Paragraphs 11I–11J — Use risk-based internal audit (RBIA) across significant activities, including outsourced activities, on a cycle ordinarily no longer than three years. Internal Audit independently assesses inherent risk and control risk. The magnitude-versus-frequency matrix is an optional way to prioritise audits.',
+      'Paragraphs 9 and 18A–18B — A covered non-deposit-taking NBFC below ₹5,000 crore falls under the paragraph 9 Risk Management Committee (RMC) route. Every deposit-taking NBFC and each covered NBFC at or above ₹5,000 crore must have a board-level RMC and a risk management function headed by a Chief Risk Officer (CRO). Use audited assets as at 31 March of the preceding financial year.',
+      'Paragraph 18G(6) — Where the CRO or risk management staff participate in credit sanction, their role is advisory. Document departures from CRO advice and escalate them as specified.',
+    ],
+    timing: [
+      'Issued 22 December 2026 under RBI/DOR/2026-27/347. The amendment takes effect on 1 April 2027.',
+      'Paragraph 18H — Middle Layer and above must notify RBI, or NHB for HFCs, at least five working days in advance of covered appointments, premature exits or tenure changes. For appointments, wait five working days from receipt before communicating with the candidate, subject to any contrary communication.',
+    ],
+    checks: [
+      'Document layer, deposit status and audited assets, then assess the applicability of each governance provision.',
+      'Record Board approvals, officer independence, reporting lines and the quarterly meeting schedule.',
+      'Prepare the compliance testing plan and the internal audit risk assessment, risk exposure matrix and audit cycle.',
+      'Read the amended Governance Directions alongside the July 2026 supervisory Compliance Function and Internal Audit directions, whose own scope differs. The amendment does not state that those directions are repealed.',
+    ],
+    related: [10, 30, 34],
+  },
   31: { applies: 'Registered NBFCs, Factors and HFCs, with different chapters by size and layer. Core Investment Companies use Chapter III even if their SBR layer is ML or higher; they are excluded from Chapter V.', requirements: ['The Board approves technology and information-security strategies and policies.', 'BL entities below ₹500 crore and CICs implement the Chapter III cyber-resilience baseline.', 'Other BL entities at ₹500 crore or above implement Chapter IV IT governance, security, operations, audit, continuity and outsourcing controls.', 'ML/UL entities other than CICs implement the more extensive Chapter V framework.'], timing: ['Effective immediately on 31 July 2026.', 'The Chapter IV cyber-incident rule requires DAKSH reporting within six hours of detection.'], checks: ['Confirm registration category, audited assets, SBR layer and CIC status.', 'Map the entity to Chapter III, IV or V before testing controls.', 'Keep Board policies, risk assessments, incident logs, audit findings and recovery-test evidence.'], related: [10, 11, 30] },
   32: { applies: 'Only an NBFC that issues credit cards, for its covered digital payment products and associated applications and infrastructure. BL, ML or UL status by itself does not trigger this Direction.', requirements: ['Approve and annually review a Board policy covering digital-payment security, availability, customer experience and complaints.', 'Assess product, application, third-party and integration risks before launch and periodically afterwards.', 'Use secure application development, testing, multi-factor authentication and customer alerts, subject to the Direction’s stated exceptions.', 'Operate fraud monitoring, reconciliation and customer-protection controls for web, mobile and card channels.'], timing: ['Effective immediately on 31 July 2026.', 'Review the Board digital-payment policy at least annually.', 'Paragraph 57 calls for real-time or near-real-time reconciliation, no later than 24 hours from receipt of settlement files.'], checks: ['First confirm the NBFC actually issues credit cards and identify each digital payment channel.', 'Document application testing, authentication exceptions, settlement breaks and dispute handling.', 'Read the web, mobile and card-specific chapters for the channel in use.'], related: [18, 31, 33] },
   33: { applies: 'RBI/Factoring-registered NBFCs and HFCs in ML or UL, and BL entities with audited assets of at least ₹500 crore. HFC fraud/theft reporting uses the NHB route rather than the specified RBI reporting chapters.', requirements: ['Maintain a Board-approved fraud risk policy covering prevention, detection, investigation, fair classification and reporting.', 'ML and UL entities add an early-warning-signals framework for credit and other transactions.', 'Give the person or entity an opportunity consistent with natural justice before fraud classification.', 'Report qualifying frauds and theft/robbery events through the prescribed channels; do not report uninvolved persons.'], timing: ['Effective immediately on 31 July 2026.', 'Review the fraud policy at least once in three years.', 'Submit an individual Fraud Monitoring Return immediately and no later than 14 days after fraud classification; paragraph 57 sets a seven-day outer limit for theft/robbery reporting.'], checks: ['Use the prior 31 March audited asset size for a BL scope test.', 'For ML/UL, evidence early-warning indicators, alert review and escalation.', 'Retain reasoned classification, natural-justice record, law-enforcement and RBI/NHB reporting proof.'], related: [9, 10, 16] },
